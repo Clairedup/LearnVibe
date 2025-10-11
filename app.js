@@ -1,0 +1,135 @@
+'use strict';
+
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const bodyParser = require('express').json;
+const { sequelize } = require('./models');
+// Sentry optional init
+if (process.env.SENTRY_DSN){
+	try{
+		const Sentry = require('@sentry/node');
+		Sentry.init({ dsn: process.env.SENTRY_DSN });
+		console.log('Sentry initialized');
+	}catch(e){ console.warn('Sentry not configured or missing package') }
+}
+
+const app = express();
+app.use(bodyParser());
+
+// Security headers (helmet) - optional if package is installed
+try{
+	const helmet = require('helmet');
+	app.use(helmet());
+}catch(e){ console.warn('helmet not installed - skip security headers') }
+
+// Configure CORS origins via CORS_ORIGIN (comma separated) or allow all in development
+const cors = require('cors');
+const corsOrigins = process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map(s=>s.trim()) : ['*'];
+app.use(cors({ origin: (origin, cb) => {
+	if (!origin && process.env.NODE_ENV === 'test') return cb(null, true);
+	if (corsOrigins.includes('*')) return cb(null, true);
+	return cb(null, corsOrigins.includes(origin));
+}}));
+
+// IP blocklist support via env var BLOCKED_IPS (comma separated)
+const blocked = process.env.BLOCKED_IPS ? process.env.BLOCKED_IPS.split(',').map(s=>s.trim()) : [];
+app.use((req, res, next) => {
+	const ip = req.ip || req.connection && req.connection.remoteAddress;
+	if (blocked.includes(ip)) return res.status(403).json({ error: 'Forbidden' });
+	next();
+});
+
+// Rate limiting (express-rate-limit) - fallback to noop if not installed
+try{
+	const rateLimit = require('express-rate-limit');
+	const apiLimiter = rateLimit({ windowMs: 15*60*1000, max: parseInt(process.env.RATE_LIMIT_MAX || '100'), standardHeaders: true, legacyHeaders: false });
+	app.use('/api/', apiLimiter);
+}catch(e){ console.warn('express-rate-limit not installed - skip rate limiting') }
+
+// Ensure API routes return JSON by default (except content downloads/views)
+app.use((req, res, next) => {
+	if (req.path.startsWith('/api/v1') && !(req.path.match(/\/content\/(.*)\/view/) || req.path.match(/\/content\/(.*)\/download/))) {
+		res.type('application/json');
+	}
+	next();
+});
+
+// session accessor for logging (x-session-id or cookie fallback)
+try{ const accessSession = require('./middleware/accessSession'); app.use(accessSession); }catch(e){ console.warn('accessSession middleware failed to load', e.message || e); }
+
+// mount REST routes under /api/v1 for easy front-end integration
+const apiPrefix = '/api/v1';
+const authRoutes = require('./routes/auth');
+app.use(`${apiPrefix}/auth`, authRoutes);
+// also mount at root for tests and backward compatibility
+app.use('/auth', authRoutes);
+const schoolRoutes = require('./routes/schools');
+app.use(`${apiPrefix}/schools`, schoolRoutes);
+app.use('/schools', schoolRoutes);
+const subjectRoutes = require('./routes/subjects');
+app.use(`${apiPrefix}/subjects`, subjectRoutes);
+app.use('/subjects', subjectRoutes);
+const contentRoutes = require('./routes/content');
+app.use(`${apiPrefix}/content`, contentRoutes);
+app.use('/content', contentRoutes);
+const homeschoolRoutes = require('./routes/homeschool');
+app.use(`${apiPrefix}/homeschool`, homeschoolRoutes);
+app.use('/homeschool', homeschoolRoutes);
+const adminRoutes = require('./routes/admin');
+app.use(`${apiPrefix}/admin`, adminRoutes);
+app.use('/admin', adminRoutes);
+const paymentsRoutes = require('./routes/payments');
+app.use(`${apiPrefix}/payments`, paymentsRoutes);
+app.use('/payments', paymentsRoutes);
+const referralsRoutes = require('./routes/referrals');
+app.use(`${apiPrefix}/referrals`, referralsRoutes);
+app.use('/referrals', referralsRoutes);
+const analyticsRoutes = require('./routes/analytics');
+app.use(`${apiPrefix}/analytics`, analyticsRoutes);
+app.use('/analytics', analyticsRoutes);
+const chatRoutes = require('./routes/chat');
+app.use(`${apiPrefix}/chat`, chatRoutes);
+app.use('/chat', chatRoutes);
+const notifRoutes = require('./routes/notifications');
+app.use(`${apiPrefix}/notifications`, notifRoutes);
+app.use('/notifications', notifRoutes);
+const legalRoutes = require('./routes/legal');
+app.use('/legal', legalRoutes);
+app.use(`${apiPrefix}/legal`, legalRoutes);
+const supportRoutes = require('./routes/support');
+app.use('/support', supportRoutes);
+app.use(`${apiPrefix}/support`, supportRoutes);
+
+// disk usage health endpoint (ops)
+app.get('/health/disk', (req, res) => {
+	try{
+		const { total, free } = require('os').freemem ? require('os') : { total: 0, free: 0 };
+		// quick check: presence of uploads dir and size
+		const uploads = require('path').join(__dirname, 'uploads');
+		const size = (() => { try{ const s = require('fs').readdirSync(uploads).reduce((acc,f)=> acc + require('fs').statSync(require('path').join(uploads,f)).size, 0); return s }catch(e){ return 0 } })();
+		return res.json({ ok: true, uploadsBytes: size });
+	}catch(e){ return res.status(500).json({ ok: false }) }
+});
+
+// serve uploaded files
+app.use('/uploads', express.static(require('path').join(__dirname, 'uploads')));
+
+app.get('/', (req, res) => res.json({ ok: true, env: process.env.NODE_ENV || 'development' }));
+
+// health endpoint for uptime monitors
+app.get('/health', async (req, res) => {
+	try{
+		await sequelize.authenticate();
+		return res.json({ ok: true, db: 'connected' });
+	}catch(e){ return res.status(500).json({ ok: false, db: 'error' }) }
+});
+
+// Global error handler to ensure JSON responses
+app.use((err, req, res, next) => {
+	console.error(err);
+	if (res.headersSent) return next(err);
+	res.status(err.status || 500).json({ error: err.message || 'Internal error' });
+});
+
+module.exports = app;

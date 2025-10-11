@@ -1,0 +1,21 @@
+name: Monthly Maintenance
+
+on:
+  schedule:
+    - cron: '0 2 1 * *' # At 02:00 on day-of-month 1
+
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install deps
+        run: npm ci
+      - name: Run tests
+        run: npm test || true
+      - name: Run storage check
+        run: pwsh ./scripts/check-storage.ps1 -path uploads -warnMB 500

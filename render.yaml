@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: learnvibe-backend
+    env: node
+    plan: starter
+    region: oregon
+    buildCommand: "npm install && npm run build"
+    startCommand: "npm start"
+    envVars:
+      - key: DATABASE_URL
+        sync: true
+      - key: JWT_SECRET
+        sync: true
+      - key: SENTRY_DSN
+        sync: true

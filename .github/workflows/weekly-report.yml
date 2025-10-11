@@ -1,0 +1,27 @@
+name: Weekly Report
+
+on:
+  schedule:
+    - cron: '0 8 * * 1' # every Monday at 08:00 UTC
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install deps
+        run: npm ci
+      - name: Run weekly report
+        env:
+          NODE_ENV: production
+          ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: node scripts/weekly-report.js
