@@ -34,7 +34,7 @@ exports.uploadContent = [
         // compute file hash for duplicate detection
         const filePath = path.join(uploadsDir, req.file.filename);
         const crypto = require('crypto');
-        const fileBuffer = fs.readFileSync(filePath);
+  const fileBuffer = fs.readFileSync(filePath);
         const hash = crypto.createHash('sha256').update(fileBuffer).digest('hex');
 
         // check for existing content with same hash
@@ -71,7 +71,15 @@ exports.uploadContent = [
           }
         }catch(e){ /* ignore compression failures */ }
 
-        contentData.link = `/uploads/${req.file.filename}`;
+        // upload to configured storage (S3 or local)
+        try{
+          const { uploadBuffer } = require('../services/storage');
+          const key = req.file.filename;
+          const uploaded = await uploadBuffer(key, fileBuffer, req.file.mimetype);
+          contentData.link = uploaded;
+        }catch(e){
+          contentData.link = `/uploads/${req.file.filename}`;
+        }
         contentData.fileHash = hash;
       }
 
@@ -121,6 +129,7 @@ exports.uploadContent = [
   try{ const { del } = require('../services/cache'); del('content:list'); }catch(e){ /* ignore */ }
   // analytics: record upload event
   try{ const { record } = require('../services/analytics'); if (req.user) record('content_upload', req.user.id, { contentId: content.id, title: content.title }); }catch(e){ /* ignore */ }
+  try{ const { uploadCounter, contentProcessingHistogram } = require('../services/metrics'); uploadCounter.inc(); }catch(e){}
   // notifications: inform admins of new upload and inform uploader if flagged
   try{
     const { sendInApp, notifyUserById } = require('../services/notification');
@@ -267,6 +276,26 @@ exports.downloadContent = async (req, res) => {
 
     // Check user access: simplified — if content.link is file path, allow authenticated users; further checks can be added
     if (content.link && content.link.startsWith('/uploads/')) {
+      // if storage provides signed URL for downloads, redirect/stream to signed URL
+      try{
+        const { getSignedDownloadUrl, s3Enabled } = require('../services/storage');
+        if (s3Enabled){
+          const key = path.basename(content.link);
+          const signed = await getSignedDownloadUrl(key, 60*60);
+          try{ const { downloadCounter } = require('../services/metrics'); downloadCounter.inc(); }catch(e){}
+          return res.redirect(signed);
+        }
+      }catch(e){}
+      try{
+        const { getSignedDownloadUrl, s3Enabled } = require('../services/storage');
+        if (s3Enabled){
+          const key = path.basename(content.link);
+          const signed = await getSignedDownloadUrl(key, 60*60);
+          try{ const { downloadCounter } = require('../services/metrics'); downloadCounter.inc(); }catch(e){}
+          // redirect to signed URL so player can stream from CDN/S3
+          return res.redirect(signed);
+        }
+      }catch(e){}
       const filePath = path.join(uploadsDir, path.basename(content.link));
       if (!fs.existsSync(filePath)) return res.status(404).json({ error: 'File not found' });
 

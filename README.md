@@ -60,6 +60,16 @@ Backend deployment (Render / AWS / Azure)
 - Render: use `render.yaml` or the dashboard; set build/start commands and env vars.
 - Docker: a `Dockerfile` is included for container deployment.
 
+Infrastructure & autoscaling
+----------------------------
+- Object storage: use AWS S3 / Azure Blob / Google Cloud Storage for uploads instead of local disk. Set environment variables for S3 (example AWS):
+   - `AWS_S3_BUCKET`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
+   The backend will automatically switch to S3 when these are set and return signed URLs for secure downloads.
+- CDN: front video and PDF assets behind a CDN (CloudFront, Azure CDN, Cloudflare) using S3 as origin. Use signed URLs or signed cookies for private content.
+- Auto-scaling: deploy the backend on a platform that supports auto-scaling (AWS ECS/Fargate, EKS, Azure App Service, Render autoscale, or Kubernetes). Configure horizontal autoscaling policies based on CPU, memory or request latency. Keep file processing (ffmpeg, heavy tasks) in background workers to avoid scaling web nodes for CPU-bound jobs.
+- Logging & metrics: Prometheus metrics are exposed at `/metrics` (if `prom-client` installed) and include upload/download counters and processing histograms. Forward logs/metrics to a central service (CloudWatch, Prometheus + Grafana, Datadog).
+- Cost tracking: log storage usage and bandwidth (S3 provides metrics); add periodic job to summarize costs and send to `ADMIN_EMAILS` or billing dashboards.
+
 Database backups and monitoring
 -------------------------------
 - For managed Postgres (RDS, DigitalOcean, Render), enable automated backups and point-in-time recovery.

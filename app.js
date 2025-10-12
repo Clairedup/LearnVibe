@@ -113,7 +113,20 @@ app.get('/health/disk', (req, res) => {
 });
 
 // serve uploaded files
-app.use('/uploads', express.static(require('path').join(__dirname, 'uploads')));
+// if using local storage, serve uploads; otherwise rely on signed URLs / CDN
+try{
+	const storage = require('./services/storage');
+	if (!storage.s3Enabled) app.use('/uploads', express.static(require('path').join(__dirname, 'uploads')));
+}catch(e){ app.use('/uploads', express.static(require('path').join(__dirname, 'uploads'))); }
+
+// metrics endpoint (Prometheus) if available
+try{
+	const metrics = require('./services/metrics');
+	app.get('/metrics', async (req, res) => {
+		res.set('Content-Type', metrics.client.register.contentType);
+		res.end(await metrics.client.register.metrics());
+	});
+}catch(e){ /* metrics not installed */ }
 
 app.get('/', (req, res) => res.json({ ok: true, env: process.env.NODE_ENV || 'development' }));
 
