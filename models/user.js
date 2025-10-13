@@ -11,7 +11,7 @@ module.exports = (sequelize, DataTypes) => {
     },
     name: {
       type: DataTypes.STRING,
-      allowNull: false
+      allowNull: true
     },
     email: {
       // encrypted at rest
@@ -38,10 +38,17 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.BOOLEAN,
       defaultValue: false
     }
+    ,
+    tosAcceptedAt: {
+      type: DataTypes.DATE,
+      allowNull: true
+    }
   }, {
     tableName: 'Users',
     hooks: {
-      beforeCreate: async (user) => {
+      // Run before validation so we can populate emailHash (required) before
+      // Sequelize performs its not-null validation.
+      beforeValidate: async (user) => {
         if (user.password) {
           const salt = await bcrypt.genSalt(10);
           user.password = await bcrypt.hash(user.password, salt);
@@ -61,7 +68,7 @@ module.exports = (sequelize, DataTypes) => {
   });
 
   User.associate = function(models) {
-    User.belongsToMany(models.Subject, { through: models.EnrollmentSubject, foreignKey: 'userId', as: 'subjects' });
+  User.belongsToMany(models.Subject, { through: models.EnrollmentSubject, foreignKey: 'userId', otherKey: 'subjectId', as: 'subjects' });
     User.belongsToMany(models.School, { through: models.Enrollment, foreignKey: 'userId', as: 'schools' });
   };
 

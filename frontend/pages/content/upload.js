@@ -11,6 +11,7 @@ export default function Upload(){
   const [progress, setProgress] = useState(0)
   const [message, setMessage] = useState('')
   const [existingFiles, setExistingFiles] = useState([])
+  const [tosAccepted, setTosAccepted] = useState(false)
   const router = useRouter()
 
   useEffect(()=>{
@@ -36,6 +37,11 @@ export default function Upload(){
     e.preventDefault()
     setMessage('')
     if (!file) { setMessage('Please choose a file'); return }
+    if (!tosAccepted){ setMessage('Please accept the Terms of Service before uploading.'); return }
+    // ensure server records TOS acceptance if not already recorded
+    try{
+      await api.post('/users/accept-tos')
+    }catch(e){ /* ignore errors: server will still enforce */ }
 
     const dup = checkDuplicate(file)
     if (dup){
@@ -85,8 +91,16 @@ export default function Upload(){
         <form onSubmit={submit}>
           <input type="text" placeholder="Title" value={title} onChange={e=>setTitle(e.target.value)} />
           <input type="text" placeholder="Subject ID (optional)" value={subjectId} onChange={e=>setSubjectId(e.target.value)} />
+          <div style={{ marginTop: 10 }}>
+            <label>
+              <input type="checkbox" checked={tosAccepted} onChange={e=>setTosAccepted(e.target.checked)} /> I accept the <strong>Terms of Service</strong>
+            </label>
+            <div style={{ fontSize: 12, color: '#666', marginTop: 6 }}>
+              <em>Terms of Service placeholder: By uploading content you agree to our terms. (Full TOS to be provided.)</em>
+            </div>
+          </div>
           <input type="file" onChange={e=>setFile(e.target.files[0])} />
-          <button type="submit">Upload</button>
+          <button type="submit" disabled={!tosAccepted}>Upload</button>
         </form>
         <div style={{ marginTop: 10 }}>
           <div>Progress: {progress}%</div>

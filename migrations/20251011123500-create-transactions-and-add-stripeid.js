@@ -3,7 +3,7 @@
 module.exports = {
   up: async (queryInterface, Sequelize) => {
     await queryInterface.createTable('Transactions', {
-      id: { type: Sequelize.UUID, defaultValue: Sequelize.literal('gen_random_uuid()'), primaryKey: true },
+  id: { type: Sequelize.UUID, defaultValue: Sequelize.UUIDV4, primaryKey: true },
       userId: { type: Sequelize.UUID, allowNull: false },
       type: { type: Sequelize.STRING, allowNull: false },
       amount: { type: Sequelize.INTEGER, allowNull: false },

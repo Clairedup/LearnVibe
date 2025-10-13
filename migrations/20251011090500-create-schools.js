@@ -5,7 +5,8 @@ module.exports = {
     await queryInterface.createTable('Schools', {
       id: {
         type: Sequelize.UUID,
-        defaultValue: Sequelize.literal('gen_random_uuid()'),
+        defaultValue: Sequelize.UUIDV4,
+        // Postgres (reference): defaultValue: Sequelize.literal('gen_random_uuid()'),
         allowNull: false,
         primaryKey: true
       },
@@ -17,9 +18,11 @@ module.exports = {
         type: Sequelize.STRING,
         allowNull: true
       },
+      // Allowed subjects: ARRAY not available in sqlite. Store as JSON text for cross-dialect compatibility.
       allowedSubjects: {
-        type: Sequelize.ARRAY(Sequelize.UUID),
+        type: Sequelize.TEXT,
         allowNull: true
+        // Postgres (reference): type: Sequelize.ARRAY(Sequelize.UUID), allowNull: true
       },
       verified: {
         type: Sequelize.BOOLEAN,
@@ -28,12 +31,14 @@ module.exports = {
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE,
-        defaultValue: Sequelize.literal('NOW()')
+        defaultValue: Sequelize.NOW
+        // Postgres (reference): defaultValue: Sequelize.literal('NOW()')
       },
       updatedAt: {
         allowNull: false,
         type: Sequelize.DATE,
-        defaultValue: Sequelize.literal('NOW()')
+        defaultValue: Sequelize.NOW
+        // Postgres (reference): defaultValue: Sequelize.literal('NOW()')
       }
     });
   },

@@ -25,6 +25,66 @@ Run unit/integration tests (uses sqlite in-memory):
 npm test
 ```
 
+Quick verification (signed-download + pre-generated video dry-run)
+---------------------------------------------------------------
+If you want a quick end-to-end verification that doesn't use Jest (helpful on Windows with restricted PowerShell execution policies), run the node-runner provided:
+
+```powershell
+# apply migrations first if you haven't already
+npm run db:migrate
+
+# run the combined signed-download + pre-generated-video dry-run verification
+npm run verify:downloads
+```
+
+This script:
+- syncs the DB (force=true)
+- creates test users and content
+- verifies signed PDF downloads include PDF header and (where detectable) watermark text
+- runs the video worker in dry-run (simulated watermark files) and verifies DownloadLink updates and admin logs
+
+Environment variables:
+- `JWT_SECRET` (optional) — used when generating tokens inside the script
+- `SKIP_FFMPEG` — the script forces dry-run mode; to test real ffmpeg runs, unset this and ensure `ffmpeg` is installed and on PATH.
+
+Optional: run real ffmpeg watermarking locally
+------------------------------------------------
+If you want the node-runner to perform real ffmpeg watermarking (this will generate actual watermarked video files), run it with the `--ffmpeg` flag. Examples:
+
+```powershell
+# direct node invocation
+node scripts/run-all-downloadlinks.js --ffmpeg
+
+# or pass flag through npm script
+npm run verify:downloads -- --ffmpeg
+```
+
+Before running with `--ffmpeg`, make sure ffmpeg is installed and available on your PATH:
+
+```powershell
+ffmpeg -version
+```
+
+The script will abort with a helpful message if `ffmpeg` is not found.
+
+Preserve generated artifacts with --no-cleanup
+------------------------------------------------
+If you want to keep the generated PDF/video artifacts and log entries after the run for inspection, pass the `--no-cleanup` flag. Examples:
+
+```powershell
+# preserve artifacts in dry-run mode
+node scripts/run-all-downloadlinks.js --no-cleanup
+
+# preserve artifacts when using real ffmpeg
+node scripts/run-all-downloadlinks.js --ffmpeg --no-cleanup
+
+# via npm (pass flags after --)
+npm run verify:downloads -- --ffmpeg --no-cleanup
+```
+
+When `--no-cleanup` is provided the script will print the paths of preserved files and exit without removing them.
+
+
 Deployment notes
 ----------------
 - Build and run on a Node-compatible host (AWS Elastic Beanstalk, Azure App Service, Render, or Vercel for serverless).

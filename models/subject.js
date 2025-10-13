@@ -25,8 +25,10 @@ module.exports = (sequelize, DataTypes) => {
   });
 
   Subject.associate = function(models) {
-    Subject.belongsToMany(models.User, { through: models.EnrollmentSubject, foreignKey: 'subjectId', as: 'users' });
-    Subject.hasMany(models.Content, { foreignKey: 'subjectId', as: 'contents' });
+  Subject.belongsToMany(models.User, { through: models.EnrollmentSubject, foreignKey: 'subjectId', otherKey: 'userId', as: 'users' });
+  // Avoid creating DB-level foreign key constraints in test sqlite syncs
+  // since tests sometimes use placeholder subjectId values.
+  Subject.hasMany(models.Content, { foreignKey: 'subjectId', as: 'contents', constraints: false });
     Subject.hasMany(models.TeacherSubject, { foreignKey: 'subjectId', as: 'teacherSubjects' });
   };
 

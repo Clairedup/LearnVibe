@@ -1,6 +1,93 @@
-'use strict';
+const { Content, Audit } = require('../models');
 
-const { User, School, Subject, Content, TeacherSubject } = require('../models');
+exports.approveContent = async (req, res) => {
+  try{
+    const { id } = req.params;
+    const content = await Content.findByPk(id);
+    if (!content) return res.status(404).json({ error: 'not_found' });
+    content.status = 'approved';
+    await content.save();
+    await Audit.create({ action: 'approve', objectType: 'Content', objectId: id, actorId: req.user && req.user.id });
+    return res.json({ ok: true, content });
+  }catch(e){ console.error(e); res.status(500).json({ error: 'internal_error' }); }
+};
+
+// Manage temporary signed download links
+exports.createDownloadLink = async (req, res) => {
+  try{
+    const { contentId, watermarkText, hours = 24 } = req.body;
+    if (!contentId) return res.status(400).json({ error: 'missing_contentId' });
+    const token = require('crypto').randomBytes(24).toString('hex');
+    const { DownloadLink } = require('../models');
+    const expiresAt = new Date(Date.now() + (parseInt(hours,10) || 24) * 3600 * 1000);
+    const dl = await DownloadLink.create({ token, contentId, watermarkText: watermarkText || null, createdBy: req.user && req.user.id, expiresAt });
+    return res.status(201).json({ ok: true, link: `/api/v1/content/download-signed/${token}`, download: dl });
+  }catch(e){ console.error(e); return res.status(500).json({ error: 'internal_error' }); }
+};
+
+exports.listDownloadLinks = async (req, res) => {
+  try{
+    const { DownloadLink } = require('../models');
+    const items = await DownloadLink.findAll({ order: [['createdAt','DESC']], include: [{ model: require('../models').Content, as: 'content' }] });
+    return res.json(items);
+  }catch(e){ console.error(e); return res.status(500).json({ error: 'internal_error' }); }
+};
+
+exports.revokeDownloadLink = async (req, res) => {
+  try{
+    const { id } = req.params;
+    const { DownloadLink } = require('../models');
+    // debug logs removed
+    const dl = await DownloadLink.findByPk(id);
+    // debug logs removed
+    if (!dl) return res.status(404).json({ error: 'not_found' });
+    dl.revoked = true; await dl.save();
+    return res.json({ ok: true });
+  }catch(e){ console.error(e); return res.status(500).json({ error: 'internal_error' }); }
+};
+
+// Run video watermark worker on-demand
+exports.runVideoWorker = async (req, res) => {
+  try{
+    const worker = require('../workers/videoWatermarkWorker');
+  const processed = await worker.runOnce({ dryRun: process.env.SKIP_FFMPEG === '1' });
+    // append admin log entries
+    try{ const { appendLog } = require('./adminControllerHelpers') }catch(e){}
+    // write to actions log via appendLog function if available
+    try{
+      const helpers = require('../controllers/adminController');
+      // adminController has appendLog in module scope; call via exported helper pattern not available, so write log directly here
+      const fs = require('fs');
+      const path = require('path');
+      const logsPath = path.join(__dirname, '..', 'logs');
+      const actionsLog = path.join(logsPath, 'actions.log');
+      if (!fs.existsSync(logsPath)) fs.mkdirSync(logsPath, { recursive: true });
+      for (const p of processed){
+        const line = `[${new Date().toISOString()}] ADMIN ${req.user && req.user.id} PREGENERATED VIDEO ${p.id} -> ${p.outPath || p.generatedPath || ''}\n`;
+        try{ fs.appendFileSync(actionsLog, line); } catch(e){}
+      }
+    }catch(e){ /* ignore logging failures */ }
+
+    return res.json({ ok: true, processed });
+  }catch(e){ console.error(e); return res.status(500).json({ error: 'internal_error' }); }
+};
+
+exports.rejectContent = async (req, res) => {
+  try{
+    const { id } = req.params;
+    const { reason } = req.body;
+    const content = await Content.findByPk(id);
+    if (!content) return res.status(404).json({ error: 'not_found' });
+    content.status = 'rejected';
+    content.flagged = true;
+    await content.save();
+    await Audit.create({ action: 'reject', objectType: 'Content', objectId: id, actorId: req.user && req.user.id, metadata: { reason } });
+    return res.json({ ok: true, content });
+  }catch(e){ console.error(e); res.status(500).json({ error: 'internal_error' }); }
+};
+ 'use strict';
+
+const { User, School, Subject, TeacherSubject } = require('../models');
 const fs = require('fs');
 const path = require('path');
 const logsPath = path.join(__dirname, '..', 'logs');
@@ -11,6 +98,27 @@ function appendLog(entry){
   const line = `[${new Date().toISOString()}] ${entry}\n`;
   try{ fs.appendFileSync(actionsLog, line); } catch(e){ console.error('Failed to write log', e) }
 }
+
+// Simple content search for admin autocomplete
+exports.searchContent = async (req, res) => {
+  try{
+    const q = (req.query.q || '').trim();
+    if (!q) return res.json([]);
+    const { Content } = require('../models');
+    const { Op, fn, col, where: seqWhere, literal } = require('sequelize');
+    let rows;
+    try{
+      // Prefer case-insensitive iLike when dialect supports it (Postgres). For
+      // SQLite, fallback to lower(title) LIKE lower(query).
+      rows = await Content.findAll({ where: { title: { [Op.iLike]: `%${q}%` } }, limit: 10, order: [['createdAt','DESC']] });
+    }catch(e){
+      // likely sqlite which doesn't support ILIKE
+      const pattern = `%${q.toLowerCase()}%`;
+      rows = await Content.findAll({ where: seqWhere(fn('lower', col('title')), { [Op.like]: pattern }), limit: 10, order: [['createdAt','DESC']] });
+    }
+    return res.json(rows.map(r=>({ id: r.id, title: r.title })));
+  }catch(e){ console.error(e); return res.status(500).json({ error: 'internal_error' }); }
+};
 
 exports.overview = async (req, res) => {
   try {

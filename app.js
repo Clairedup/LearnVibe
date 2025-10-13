@@ -24,7 +24,6 @@ try{
 }catch(e){ console.warn('helmet not installed - skip security headers') }
 
 // Configure CORS origins via CORS_ORIGIN (comma separated) or allow all in development
-const cors = require('cors');
 const corsOrigins = process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map(s=>s.trim()) : ['*'];
 app.use(cors({ origin: (origin, cb) => {
 	if (!origin && process.env.NODE_ENV === 'test') return cb(null, true);
@@ -64,6 +63,12 @@ const authRoutes = require('./routes/auth');
 app.use(`${apiPrefix}/auth`, authRoutes);
 // also mount at root for tests and backward compatibility
 app.use('/auth', authRoutes);
+const usersRoutes = require('./routes/users');
+app.use(`${apiPrefix}/users`, usersRoutes);
+app.use('/users', usersRoutes);
+const rolesRoutes = require('./routes/roles');
+app.use(`${apiPrefix}/roles`, rolesRoutes);
+app.use('/roles', rolesRoutes);
 const schoolRoutes = require('./routes/schools');
 app.use(`${apiPrefix}/schools`, schoolRoutes);
 app.use('/schools', schoolRoutes);
@@ -73,15 +78,35 @@ app.use('/subjects', subjectRoutes);
 const contentRoutes = require('./routes/content');
 app.use(`${apiPrefix}/content`, contentRoutes);
 app.use('/content', contentRoutes);
+const uploadsRoutes = require('./routes/uploads');
+app.use(`${apiPrefix}/uploads`, uploadsRoutes);
+app.use('/uploads', uploadsRoutes);
+const enrollmentsRoutes = require('./routes/enrollments');
+app.use(`${apiPrefix}/enrollments`, enrollmentsRoutes);
+app.use('/enrollments', enrollmentsRoutes);
 const homeschoolRoutes = require('./routes/homeschool');
 app.use(`${apiPrefix}/homeschool`, homeschoolRoutes);
 app.use('/homeschool', homeschoolRoutes);
 const adminRoutes = require('./routes/admin');
 app.use(`${apiPrefix}/admin`, adminRoutes);
 app.use('/admin', adminRoutes);
+const tutorsRoutes = require('./routes/tutors');
+app.use(`${apiPrefix}/tutors`, tutorsRoutes);
+app.use('/tutors', tutorsRoutes);
+const learnersRoutes = require('./routes/learners');
+app.use(`${apiPrefix}/learners`, learnersRoutes);
+app.use('/learners', learnersRoutes);
 const paymentsRoutes = require('./routes/payments');
 app.use(`${apiPrefix}/payments`, paymentsRoutes);
 app.use('/payments', paymentsRoutes);
+
+// scheduler can be started by running node jobs/scheduler.js in production
+// Mount similarity review admin routes (lightweight skeleton)
+try{
+	const adminSimilarity = require('./routes/adminSimilarity');
+	app.use(`${apiPrefix}/admin/similarities`, adminSimilarity);
+	app.use('/admin/similarities', adminSimilarity);
+}catch(e){ console.warn('adminSimilarity route failed to mount', e.message || e) }
 const referralsRoutes = require('./routes/referrals');
 app.use(`${apiPrefix}/referrals`, referralsRoutes);
 app.use('/referrals', referralsRoutes);

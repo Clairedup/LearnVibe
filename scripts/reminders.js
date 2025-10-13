@@ -12,7 +12,7 @@ async function run(){
   const unverifiedTutors = await User.findAll({ where: { role: 'teacher', verified: false } });
   for (const t of unverifiedTutors){
     const mail = verificationReminder({ name: t.name || t.email, appUrl: process.env.APP_URL || 'http://localhost:3000' });
-    try{ await mailer.sendMail({ to: t.email, subject: mail.subject, text: mail.text }); console.log('Sent verification reminder to', t.email) }catch(e){ console.error('Mail failed for', t.email, e) }
+  try{ await mailer.sendMail({ to: t.email, subject: mail.subject, text: mail.text }); }catch(e){ console.error('Mail failed for', t.email, e) }
   }
 
   // Profile completion: tutors with missing bio/subjects - naive check
@@ -22,7 +22,7 @@ async function run(){
     const needs = (!t.bio || t.bio.length < 20) || (!t.profileComplete);
     if (needs){
       const mail = profileCompletionReminder({ name: t.name || t.email, appUrl: process.env.APP_URL || 'http://localhost:3000' });
-      try{ await mailer.sendMail({ to: t.email, subject: mail.subject, text: mail.text }); console.log('Sent profile reminder to', t.email) }catch(e){ console.error('Mail failed for', t.email, e) }
+  try{ await mailer.sendMail({ to: t.email, subject: mail.subject, text: mail.text }); }catch(e){ console.error('Mail failed for', t.email, e) }
     }
   }
 

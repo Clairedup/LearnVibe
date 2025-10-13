@@ -1,3 +1,16 @@
+exports.sendEmail = async (to, subject, text) => {
+  // stubbed mailer: log and return
+  // sendEmail stub - no-op in test environment
+  return true;
+};
+
+exports.sendInApp = async (userId, type, message, payload) => {
+  // create an in-app notification record in DB if Notification model exists
+  try{ const { Notification } = require('../models'); if (Notification) await Notification.create({ userId, type, message, payload }); }catch(e){}
+  return true;
+};
+
+exports.notifyUserById = async (userId, type, message, payload) => { return exports.sendInApp(userId,type,message,payload); };
 const { Notification, User } = require('../models');
 const mailer = require('../lib/mailer');
 

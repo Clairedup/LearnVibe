@@ -22,7 +22,9 @@ module.exports = (sequelize, DataTypes) => {
   Enrollment.associate = function(models) {
     Enrollment.belongsTo(models.User, { foreignKey: 'userId' });
     Enrollment.belongsTo(models.School, { foreignKey: 'schoolId' });
-    Enrollment.belongsToMany(models.Subject, { through: models.EnrollmentSubject, foreignKey: 'enrollmentId', as: 'subjects' });
+    // ensure Sequelize uses the existing subjectId column in the through table
+    // when creating the reverse key for this association (prevents SubjectId duplicate)
+    Enrollment.belongsToMany(models.Subject, { through: models.EnrollmentSubject, foreignKey: 'enrollmentId', otherKey: 'subjectId', as: 'subjects' });
   };
 
   return Enrollment;

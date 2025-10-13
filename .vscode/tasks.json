@@ -1,0 +1,29 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "db:migrate:test",
+            "type": "shell",
+            "command": "npm run db:migrate:test",
+            "problemMatcher": []
+        },
+        {
+            "label": "db:migrate:postgres",
+            "type": "shell",
+            "command": "npm run db:migrate:postgres",
+            "problemMatcher": []
+        },
+        {
+            "label": "docker-compose:up",
+            "type": "shell",
+            "command": "docker-compose up -d",
+            "problemMatcher": []
+        },
+        {
+            "label": "docker-compose:down",
+            "type": "shell",
+            "command": "docker-compose down",
+            "problemMatcher": []
+        }
+    ]
+}

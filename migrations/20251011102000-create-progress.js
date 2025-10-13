@@ -5,7 +5,7 @@ module.exports = {
     await queryInterface.createTable('Progress', {
       id: {
         type: Sequelize.UUID,
-        defaultValue: Sequelize.literal('gen_random_uuid()'),
+        defaultValue: Sequelize.UUIDV4,
         allowNull: false,
         primaryKey: true
       },
@@ -28,7 +28,7 @@ module.exports = {
         onDelete: 'SET NULL'
       },
       status: {
-        type: Sequelize.ENUM('not-started','in-progress','completed'),
+        type: Sequelize.STRING,
         defaultValue: 'not-started'
       },
       percent: {
@@ -38,17 +38,16 @@ module.exports = {
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE,
-        defaultValue: Sequelize.literal('NOW()')
+        defaultValue: Sequelize.NOW
       },
       updatedAt: {
         allowNull: false,
         type: Sequelize.DATE,
-        defaultValue: Sequelize.literal('NOW()')
+        defaultValue: Sequelize.NOW
       }
     });
   },
   down: async (queryInterface, Sequelize) => {
     await queryInterface.dropTable('Progress');
-    await queryInterface.sequelize.query('DROP TYPE IF EXISTS "enum_Progress_status";');
   }
 };

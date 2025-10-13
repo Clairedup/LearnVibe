@@ -1,25 +1,24 @@
-'use strict';
-
 const express = require('express');
 const router = express.Router();
 const schoolController = require('../controllers/schoolController');
-const { authenticate, authorize } = require('../middleware/auth');
+const auth = require('../middleware/auth');
+const roles = require('../middleware/roles');
 
-router.use(authenticate);
+router.use(auth.authenticate);
 
 // Admins can create schools
-router.post('/', authorize('admin'), schoolController.createSchool);
+router.post('/', roles.requireRole('admin'), schoolController.createSchool);
 
-// Admins or allowed teachers can edit
-router.put('/:id', schoolController.updateSchool);
+// Update school (admin or teacher enrolled)
+router.put('/:id', roles.allowRoles(['admin','tutor']), schoolController.updateSchool);
 
 // Admin verify school
-router.post('/:id/verify', authorize('admin'), schoolController.verifySchool);
+router.post('/:id/verify', roles.requireRole('admin'), schoolController.verifySchool);
 
 // Admin can enroll/link user to a school
-router.post('/:id/enroll', authorize('admin'), schoolController.enrollUser);
+router.post('/:id/enroll', roles.requireRole('admin'), schoolController.enrollUser);
 
 // list schools (any authenticated user)
-router.get('/', schoolController.listSchools);
+router.get('/', roles.allowRoles(['admin','tutor','learner']), schoolController.listSchools);
 
 module.exports = router;

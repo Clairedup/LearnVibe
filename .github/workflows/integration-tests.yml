@@ -1,0 +1,44 @@
+name: Integration tests (dry-run)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Jest integration tests (dry-run)
+        env:
+          SKIP_FFMPEG: '1'
+          TEST_JWT_SECRET: ${{ secrets.TEST_JWT_SECRET }}
+        run: npm test -- --runInBand --testPathPattern=tests/integration
+
+      - name: Run verification node-runner and emit JSON summary
+        env:
+          NODE_ENV: test
+          SKIP_FFMPEG: '1'
+          TEST_JWT_SECRET: ${{ secrets.TEST_JWT_SECRET }}
+        run: |
+          node scripts/run-all-downloadlinks.js --no-cleanup --summary
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: downloads-report
+          path: reports/*.json

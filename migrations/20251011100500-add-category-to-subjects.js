@@ -3,7 +3,9 @@
 module.exports = {
   up: async (queryInterface, Sequelize) => {
     await queryInterface.addColumn('Subjects', 'category', {
-      type: Sequelize.ENUM('Foundation','Intermediate','Senior'),
+  // ENUM isn't supported by sqlite; use a string with a default value for cross-dialect compatibility
+  type: Sequelize.STRING,
+  // Postgres (reference): type: Sequelize.ENUM('Foundation','Intermediate','Senior'),
       allowNull: false,
       defaultValue: 'Foundation'
     });

@@ -2,17 +2,31 @@
 
 const fs = require('fs');
 const path = require('path');
-const Sequelize = require('sequelize');
+const SequelizeLib = require('sequelize');
 const basename = path.basename(__filename);
-const env = process.env.NODE_ENV || 'development';
-const config = require(__dirname + '/../config/config.js')[env];
 const db = {};
 
-let sequelize;
-if (config.use_env_variable) {
-  sequelize = new Sequelize(process.env[config.use_env_variable], config);
-} else {
-  sequelize = new Sequelize(config.database, config.username, config.password, config);
+// Initialize Sequelize instance (try DATABASE_URL first, fallback to SQLite file)
+const { createSequelize } = require('../config/sequelize');
+const sequelize = createSequelize();
+
+// Provide dialect-aware DataTypes to model factories so tests using sqlite
+// don't break on Postgres-specific types like ENUM or ARRAY.
+function createDialectAwareDataTypes() {
+  let DataTypes = SequelizeLib.DataTypes;
+  try{
+    if (sequelize && typeof sequelize.getDialect === 'function' && sequelize.getDialect() === 'sqlite'){
+      // shallow copy and override problematic types
+  DataTypes = Object.assign({}, SequelizeLib.DataTypes);
+  // When model code calls DataTypes.ENUM('a','b'), return a STRING type (ignore enum args)
+  DataTypes.ENUM = (..._args) => SequelizeLib.DataTypes.STRING;
+  // For ARRAY(subtype) return TEXT for sqlite (store as JSON/text)
+  DataTypes.ARRAY = (_subtype) => SequelizeLib.DataTypes.TEXT;
+  // JSONB -> JSON
+  DataTypes.JSONB = SequelizeLib.DataTypes.JSON;
+    }
+  }catch(e){ /* ignore and fall back */ }
+  return DataTypes;
 }
 
 fs
@@ -21,7 +35,8 @@ fs
     return (file.indexOf('.') !== 0) && (file !== basename) && (file.slice(-3) === '.js');
   })
   .forEach(file => {
-    const model = require(path.join(__dirname, file))(sequelize, Sequelize.DataTypes);
+    const DataTypes = createDialectAwareDataTypes();
+    const model = require(path.join(__dirname, file))(sequelize, DataTypes);
     db[model.name] = model;
   });
 
@@ -32,6 +47,6 @@ Object.keys(db).forEach(modelName => {
 });
 
 db.sequelize = sequelize;
-db.Sequelize = Sequelize;
+db.Sequelize = SequelizeLib;
 
 module.exports = db;

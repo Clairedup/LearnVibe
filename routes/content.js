@@ -1,34 +1,22 @@
-'use strict';
-
 const express = require('express');
 const router = express.Router();
-const contentController = require('../controllers/contentController');
-const { authenticate, authorize } = require('../middleware/auth');
+const multer = require('multer');
+const upload = multer({ dest: 'uploads/' });
+const content = require('../controllers/contentController');
+const auth = require('../middleware/auth');
 
-router.use(authenticate);
+// Upload content (requires auth and tutor/admin role)
+const roles = require('../middleware/roles');
+// Allow teachers, tutors and admins to upload (tests create 'teacher' accounts)
+router.post('/upload', auth.required, roles.allowRoles(['teacher','tutor','admin']), upload.single('file'), content.upload);
 
-// Teachers upload content
-router.post('/upload', authorize('teacher'), contentController.uploadContent);
+// Get content metadata
+router.get('/:id', content.get);
+// Download and view endpoints for binary content
+router.get('/:id/download', content.downloadContent);
+router.get('/:id/view', content.viewContent);
 
-// list all content (for frontend quick checks) - authenticated users can view basic list
-router.get('/', contentController.listAll);
-
-// Assign content to subject/grade/school/user (teacher or admin)
-router.post('/:id/assign', authorize(['teacher','admin']), contentController.assignContent);
-
-// Students (or any authenticated user) list their assigned content
-router.get('/my', contentController.listAssignedForUser);
-
-// content metadata
-router.get('/:id/meta', contentController.getMeta);
-
-// similarity search
-router.post('/search-similar', contentController.searchSimilar);
-
-// Serve file downloads (ensure proper auth checks in controller)
-router.get('/:id/download', contentController.downloadContent);
-
-// View (watermarked for PDFs) or stream content for viewing
-router.get('/:id/view', contentController.viewContent);
+// Signed download
+router.get('/download-signed/:token', content.downloadSigned);
 
 module.exports = router;

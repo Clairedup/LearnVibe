@@ -12,7 +12,8 @@ module.exports = {
   },
   test: {
     dialect: 'sqlite',
-    storage: ':memory:',
+    // Use a persistent file-based sqlite DB for test/dev smoke runs so migrations persist
+    storage: require('path').join(__dirname, '..', 'learnvibe.db'),
     logging: false
   },
   production: {
