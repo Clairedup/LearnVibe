@@ -2,9 +2,15 @@
 
 module.exports = {
   up: async (queryInterface, Sequelize) => {
-    await queryInterface.addColumn('Uploads', 'contentId', { type: Sequelize.UUID, allowNull: true });
+    const table = await queryInterface.describeTable('Uploads').catch(()=>null);
+    if (table && !table.contentId){
+      await queryInterface.addColumn('Uploads', 'contentId', { type: Sequelize.UUID, allowNull: true });
+    }
   },
   down: async (queryInterface, Sequelize) => {
-    await queryInterface.removeColumn('Uploads', 'contentId');
+    const table = await queryInterface.describeTable('Uploads').catch(()=>null);
+    if (table && table.contentId){
+      await queryInterface.removeColumn('Uploads', 'contentId');
+    }
   }
 };

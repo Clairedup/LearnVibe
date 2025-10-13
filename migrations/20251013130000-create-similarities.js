@@ -2,7 +2,14 @@
 
 module.exports = {
   up: async (queryInterface, Sequelize) => {
-    // create table only if not exists (Sequelize migration systems typically run once)
+    // create table only if it does not already exist
+    try{
+      await queryInterface.describeTable('Similarities');
+      // table exists, skip creation
+      return;
+    }catch(e){
+      // table does not exist -> create
+    }
     await queryInterface.createTable('Similarities', {
       id: { type: Sequelize.INTEGER, primaryKey: true, autoIncrement: true },
       contentA: { type: Sequelize.INTEGER, allowNull: false },

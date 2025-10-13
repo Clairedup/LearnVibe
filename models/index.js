@@ -49,4 +49,15 @@ Object.keys(db).forEach(modelName => {
 db.sequelize = sequelize;
 db.Sequelize = SequelizeLib;
 
+// Make sequelize.close idempotent/safe for test teardown (sqlite can error if closed twice)
+try{
+  const origClose = sequelize.close.bind(sequelize);
+  let _closed = false;
+  sequelize.close = async function(){
+    if (_closed) return;
+    try{ await origClose(); }catch(e){}
+    _closed = true;
+  };
+}catch(e){}
+
 module.exports = db;

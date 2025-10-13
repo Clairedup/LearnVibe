@@ -2,6 +2,13 @@
 
 module.exports = {
   up: async (queryInterface, Sequelize) => {
+    try{
+      await queryInterface.describeTable('Uploads');
+      // table exists, skip
+      return;
+    }catch(e){
+      // create table
+    }
     await queryInterface.createTable('Uploads', {
       id: { type: Sequelize.INTEGER, primaryKey: true, autoIncrement: true },
       uploadId: { type: Sequelize.STRING, allowNull: true },

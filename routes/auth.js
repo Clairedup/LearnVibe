@@ -6,6 +6,8 @@ const authController = require('../controllers/authController');
 const { authenticate } = require('../middleware/auth');
 
 router.post('/register', [ body('email').isEmail(), body('password').isLength({ min: 6 }) ], validation, authController.register);
+// legacy/tests compatibility: accept /signup as an alias for register
+router.post('/signup', [ body('email').isEmail(), body('password').isLength({ min: 6 }) ], validation, authController.register);
 router.post('/login', [ body('email').isEmail(), body('password').isLength({ min: 6 }) ], validation, authController.login);
 router.post('/request-reset', authController.requestPasswordReset);
 router.post('/reset', authController.resetPassword);

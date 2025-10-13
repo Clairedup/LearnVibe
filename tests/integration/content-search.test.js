@@ -60,9 +60,10 @@ describe('Admin content-search and worker', ()=>{
 
     // optional: verify the generatedPath points to an existing file (dry-run should create a simulated file)
     if (item.generatedPath){
-      const gp = path.isAbsolute(item.generatedPath) ? item.generatedPath : path.join(process.cwd(), item.generatedPath.replace(/^\//,''));
-      const exists = fs.existsSync(gp);
-      expect(exists).toBe(true);
+      // normalize like run-video-worker.test.js: resolve relative '/storage/..' to repo root
+      const repoRoot = path.join(__dirname, '..', '..');
+      const wmPath = path.join(repoRoot, item.generatedPath.replace(/^[\/]/, ''));
+      expect(fs.existsSync(wmPath)).toBe(true);
     }
 
   // verify logs contain PREGENERATED VIDEO entry

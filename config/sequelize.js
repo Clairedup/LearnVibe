@@ -9,7 +9,7 @@ function createSequelize() {
     // Create instance immediately; attempt auth in background (don't block require-time)
     const sequelize = new Sequelize(DATABASE_URL, { logging: false, dialectOptions: { maxPreparedStatements: 200 } });
     sequelize.authenticate()
-      .then(() => console.log('Connected to database via DATABASE_URL'))
+  .then(() => {/* connected to database via DATABASE_URL */})
       .catch(err => console.warn('DATABASE_URL unreachable (non-blocking):', err.message || err));
     return sequelize;
   }
@@ -18,7 +18,7 @@ function createSequelize() {
   const storage = path.join(__dirname, '..', 'learnvibe.db');
   const sqliteSequelize = new Sequelize({ dialect: 'sqlite', storage, logging: false });
   sqliteSequelize.authenticate()
-    .then(() => console.log('Using SQLite fallback at', storage))
+  .then(() => {/* Using SQLite fallback at storage */})
     .catch(e => console.warn('SQLite fallback failed (non-blocking):', e.message || e));
   return sqliteSequelize;
 }

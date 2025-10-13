@@ -10,7 +10,7 @@ if (process.env.SENTRY_DSN){
 	try{
 		const Sentry = require('@sentry/node');
 		Sentry.init({ dsn: process.env.SENTRY_DSN });
-		console.log('Sentry initialized');
+		// Sentry initialized (log removed for tests)
 	}catch(e){ console.warn('Sentry not configured or missing package') }
 }
 

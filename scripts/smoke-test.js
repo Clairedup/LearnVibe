@@ -25,17 +25,17 @@ function get(path){
 
 (async () => {
   try{
-    console.log('Checking /health...');
+  // Checking /health
     const h = await get('/health');
-    console.log('health', h.status, h.body);
+  // health status: hidden in tests
     if (h.status !== 200) throw new Error('/health failed');
 
-    console.log('Checking /graphql...');
+  // Checking /graphql
     const g = await postJson('/graphql', { query: '{ __schema { queryType { name } } }' });
-    console.log('graphql', g.status, g.body.substring(0,200));
+  // graphql response hidden in tests
     if (g.status !== 200) throw new Error('/graphql failed');
 
-    console.log('Smoke test passed');
+  // Smoke test passed (log removed)
     process.exit(0);
   }catch(e){
     console.error('Smoke test failed', e.message || e);

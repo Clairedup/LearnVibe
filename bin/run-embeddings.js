@@ -4,7 +4,7 @@ const { runBatchEmbed } = require('../jobs/batchEmbeddings');
 (async ()=>{
   try{
     const res = await runBatchEmbed({ batchSize: 100 });
-    console.log('Embeddings created:', res.length);
+  // Embeddings created (log removed)
     process.exit(0);
   }catch(err){
     console.error(err);

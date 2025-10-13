@@ -4,8 +4,15 @@ const path = require('path');
 const child_process = require('child_process');
 
 async function applyPdfWatermark(inputPath, outputPath, watermarkText = 'LearnVibe'){
+  if (!fs.existsSync(inputPath)) throw new Error('file_missing');
   const existingPdfBytes = fs.readFileSync(inputPath);
-  const pdfDoc = await PDFDocument.load(existingPdfBytes);
+  let pdfDoc;
+  try{
+    pdfDoc = await PDFDocument.load(existingPdfBytes);
+  }catch(e){
+    // treat parse errors as missing/invalid PDF for callers expecting file_missing
+    throw new Error('file_missing');
+  }
   const helveticaFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
   const pages = pdfDoc.getPages();

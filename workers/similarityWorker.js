@@ -11,16 +11,30 @@ function cosine(a, b){
 }
 
 // Upsert a similarity row with ordering to avoid duplicates
-async function upsertSimilarity(contentA, contentB, score, metadata = {}){
-  // ensure ordering
-  const a = Math.min(contentA, contentB);
-  const b = Math.max(contentA, contentB);
-  // Use a DB-level upsert for concurrency safety. Sequelize.upsert will perform
-  // INSERT ... ON CONFLICT (Postgres) where supported.
-  // Ensure the object has the ordered keys; upsert returns an array [instance, created]
-  await Similarity.upsert({ contentA: a, contentB: b, score, metadata });
-  // Return the current row (fetch to provide caller with instance)
-  return Similarity.findOne({ where: { contentA: a, contentB: b } });
+async function upsertSimilarity(contentAId, contentBId, score, opts = {}){
+  // ensure lexical ordering for UUIDs (deterministic canonical pair)
+  const a = String(contentAId) <= String(contentBId) ? String(contentAId) : String(contentBId);
+  const b = String(contentAId) <= String(contentBId) ? String(contentBId) : String(contentAId);
+  const method = opts.method || (opts.metadata && opts.metadata.method) || 'embedding';
+  const Op = require('sequelize').Op;
+  try{
+    // Prefer DB upsert when supported (Postgres). SQLite fallback below.
+    if (sequelize.getDialect && sequelize.getDialect() === 'sqlite'){
+      throw new Error('use-fallback');
+    }
+    await Similarity.upsert({ contentAId: a, contentBId: b, score, method });
+    return Similarity.findOne({ where: { contentAId: a, contentBId: b } });
+  }catch(e){
+    // Fallback: look for either ordering and update or create
+    const existing = await Similarity.findOne({ where: { [Op.or]: [ { contentAId: a, contentBId: b }, { contentAId: b, contentBId: a } ] } });
+    if (existing){
+      existing.score = score;
+      existing.method = method;
+      await existing.save();
+      return existing;
+    }
+    return Similarity.create({ contentAId: a, contentBId: b, score, method });
+  }
 }
 
 // Process all embeddings pairwise with threshold and optional limit
@@ -28,6 +42,7 @@ async function processAll({ threshold = 0.2, batchSize = 200 } = {}){
   // Fetch all embeddings into memory, then process outer loop in batches to reduce
   // peak concurrency of DB writes. For large datasets consider streaming or ANN.
   const embs = await Embedding.findAll();
+  if (!embs || embs.length === 0) return undefined;
   const created = [];
   for (let i = 0; i < embs.length; i += batchSize){
     const end = Math.min(i + batchSize, embs.length);
@@ -51,7 +66,7 @@ async function processJob(job){
   const { contentId, threshold = 0.2 } = payload;
   if (contentId){
     const emb = await Embedding.findOne({ where: { contentId } });
-    if (!emb) return [];
+    if (!emb) return undefined;
     const others = await Embedding.findAll({ where: { contentId: { [require('sequelize').Op.ne]: contentId } } });
     const created = [];
     for (const o of others){

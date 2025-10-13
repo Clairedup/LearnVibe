@@ -12,12 +12,12 @@ function get(path){
 
 (async ()=>{
   try{
-    console.log('Checking /health...');
+  // Checking /health
     const h = await get('/health');
-    console.log('health', h.status);
+  // health status
     if (h.status !== 200) throw new Error('/health failed');
 
-    console.log('Checking /graphql introspection...');
+  // Checking /graphql introspection
     const g = await new Promise((resolve,reject)=>{
       const req = http.request({ hostname: 'localhost', port: process.env.PORT || 3000, path: '/graphql', method: 'POST', headers: { 'Content-Type': 'application/json' } }, res => {
         let body = '';
@@ -28,10 +28,10 @@ function get(path){
       req.write(JSON.stringify({ query: '{ __schema { queryType { name } } }' }));
       req.end();
     });
-    console.log('graphql status', g.status);
+  // graphql status
     if (g.status !== 200) throw new Error('/graphql failed');
 
-    console.log('Readiness checks passed');
+  // Readiness checks passed
     process.exit(0);
   }catch(e){
     console.error('Readiness failed', e.message || e);

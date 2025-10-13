@@ -21,8 +21,7 @@ try {
 const { ApolloServer } = require('apollo-server-express');
 const { typeDefs, resolvers } = require('./graphql/schema');
 
-console.log('Starting LearnVibe server...');
-console.log('NODE_ENV=', process.env.NODE_ENV, 'DATABASE_URL=', !!process.env.DATABASE_URL);
+// Startup logs removed for test cleanliness
 
 // Basic environment validation: require JWT_SECRET in non-test environments
 if (process.env.NODE_ENV !== 'test' && !process.env.JWT_SECRET) {
@@ -33,19 +32,19 @@ if (process.env.NODE_ENV !== 'test' && !process.env.JWT_SECRET) {
 
 async function start() {
   try {
-    console.log('Initializing ApolloServer...');
+  // Initializing ApolloServer
     const server = new ApolloServer({ typeDefs, resolvers });
     await server.start();
     server.applyMiddleware({ app, path: '/graphql' });
 
     const PORT = process.env.PORT || 3000;
-    console.log('Calling app.listen on port', PORT);
+  // Calling app.listen on port
     app.listen(PORT, async () => {
-      console.log(`Server listening on port ${PORT}`);
-      console.log(`GraphQL available at /graphql`);
+  // Server listening on port
+  // GraphQL available at /graphql
       try {
         await sequelize.authenticate();
-        console.log('Database connected');
+  // Database connected
       } catch (err) {
         console.error('Unable to connect to DB:', err.message || err);
       }

@@ -45,6 +45,11 @@ async function completeMultipart(key, uploadId, parts, opts = {}){
     writeStream.write(buf);
   }
   writeStream.end();
+  // return a promise that resolves when the file has been fully written
+  await new Promise((resolve, reject) => {
+    writeStream.on('finish', resolve);
+    writeStream.on('error', reject);
+  });
   return `/uploads/${key}`;
 }
 

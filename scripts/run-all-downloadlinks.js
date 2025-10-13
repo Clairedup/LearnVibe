@@ -28,12 +28,12 @@ async function ensureUploads(){
 }
 
 async function main(){
-  console.log('Running combined signed-download + video-worker verification (dry-run).');
-  console.log('This script will NOT invoke ffmpeg (dry-run).');
+  // Running combined signed-download + video-worker verification (dry-run).
+  // Info logs removed for test cleanliness.
   const startedAt = new Date().toISOString();
 
   await sequelize.sync({ force: true });
-  console.log('DB synced (force=true)');
+  // DB synced (force=true)
 
   // create users
   const admin = await User.create({ name: 'Admin', email: 'admin@example.com', password: 'pw', role: 'admin', verified: true });
@@ -74,7 +74,7 @@ async function main(){
   if (!outBuf.includes('runner@example.com') && !outBuf.includes('runner@')){
     console.warn('Warning: watermark text not found in PDF bytes (may be embedded differently)');
   }
-  console.log('Signed PDF download delivered and contains PDF header.');
+  // Signed PDF download delivered and contains PDF header.
 
   // Prepare dummy video file
   const uploadsDir = path.join(__dirname, '..', 'uploads');
@@ -98,10 +98,10 @@ async function main(){
     }
     // enable real ffmpeg mode
     delete process.env.SKIP_FFMPEG;
-    console.log('Running worker with real ffmpeg (this will generate actual watermarked video files)');
-  } else {
+      // Running worker with real ffmpeg (this will generate actual watermarked video files)
+    } else {
     process.env.SKIP_FFMPEG = '1';
-    console.log('Running worker in dry-run mode (simulated watermark files)');
+    // Running worker in dry-run mode (simulated watermark files)
   }
 
   // Call adminController.runVideoWorker with a fake req/res to trigger worker and logging
@@ -114,21 +114,21 @@ async function main(){
   const updated = await DownloadLink.findByPk(vdl.id);
   if (!updated.preGenerated) { console.error('preGenerated flag was not set'); process.exit(2); }
   if (!updated.generatedPath) { console.error('generatedPath not set'); process.exit(2); }
-  console.log('Video DownloadLink preGenerated and generatedPath set: ', updated.generatedPath);
+  // Video DownloadLink preGenerated and generatedPath set
 
   // Verify file exists
   const repoRoot = path.join(__dirname, '..');
   const wmPath = path.join(repoRoot, updated.generatedPath.replace(/^[\/]/, ''));
   const wmExists = fs.existsSync(wmPath);
   if (!wmExists) { console.error('Expected watermarked file not found at', wmPath); process.exit(2); }
-  console.log('Simulated watermarked file exists:', wmPath);
+  // Simulated watermarked file exists
 
   // Verify logs
   const logsPath = path.join(__dirname, '..', 'logs', 'actions.log');
   const logs = fs.existsSync(logsPath) ? fs.readFileSync(logsPath, 'utf8') : '';
   const logFound = logs.includes(`PREGENERATED VIDEO ${updated.id}`);
   if (!logFound) { console.error('Expected PREGENERATED VIDEO log entry not found'); process.exit(2); }
-  console.log('Found PREGENERATED VIDEO log entry');
+  // Found PREGENERATED VIDEO log entry
 
   // Build summary
   const summary = {
@@ -148,21 +148,17 @@ async function main(){
       if (!fs.existsSync(reportsDir)) fs.mkdirSync(reportsDir, { recursive: true });
       const outJson = path.join(reportsDir, `downloads-summary-${Date.now()}.json`);
       fs.writeFileSync(outJson, JSON.stringify(summary, null, 2));
-      console.log('Wrote JSON summary to', outJson);
+  // Wrote JSON summary to file
     }catch(e){ console.warn('Failed to write JSON summary', e); }
   }
 
   if (noCleanup) {
-    console.log('All checks passed. Artifacts preserved due to --no-cleanup flag.');
-    console.log('Preserved files:');
-    console.log(' - PDF:', targetPdf);
-    console.log(' - Video:', dummyVideo);
-    console.log(' - Watermarked (simulated/real) at:', wmPath);
-    console.log(' - Logs: ', logsPath);
+  // All checks passed. Artifacts preserved due to --no-cleanup flag.
+  // Preserved files list suppressed in test mode.
     process.exit(0);
   }
 
-  console.log('All checks passed. Cleaning up temporary files.');
+  // All checks passed. Cleaning up temporary files.
   // cleanup
   try{ fs.unlinkSync(targetPdf); }catch(e){}
   try{ fs.unlinkSync(dummyVideo); }catch(e){}

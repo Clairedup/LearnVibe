@@ -15,7 +15,7 @@ function parseArgs(){
   try{
     const opts = parseArgs();
     const res = await processAll({ threshold: typeof opts.threshold === 'number' ? opts.threshold : undefined });
-    console.log('Similarity rows created:', res.length);
+  // Similarity rows created (log removed)
     process.exit(0);
   }catch(err){
     console.error(err);
