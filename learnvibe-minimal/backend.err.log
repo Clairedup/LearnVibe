@@ -1,0 +1,49 @@
+Error
+    at Database.<anonymous> (C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\sequelize\lib\dialects\sqlite\query.js:185:27)
+    at C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\sequelize\lib\dialects\sqlite\query.js:183:50
+    at new Promise (<anonymous>)
+    at Query.run (C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\sequelize\lib\dialects\sqlite\query.js:183:12)
+    at C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\sequelize\lib\sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async SQLiteQueryInterface.insert (C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\sequelize\lib\dialects\abstract\query-interface.js:308:21)
+    at async model.save (C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\sequelize\lib\model.js:2490:35)
+    at async Subject.create (C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\sequelize\lib\model.js:1362:12)
+    at async C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\backend\app.js:145:15 {
+  name: 'SequelizeUniqueConstraintError',
+  errors: [
+    ValidationErrorItem {
+      message: 'name must be unique',
+      type: 'unique violation',
+      path: 'name',
+      value: 'Math',
+      origin: 'DB',
+      instance: [Subject],
+      validatorKey: 'not_unique',
+      validatorName: null,
+      validatorArgs: []
+    }
+  ],
+  parent: [Error: SQLITE_CONSTRAINT: UNIQUE constraint failed: subjects.name] {
+    errno: 19,
+    code: 'SQLITE_CONSTRAINT',
+    sql: 'INSERT INTO `subjects` (`id`,`name`,`createdAt`,`updatedAt`) VALUES ($1,$2,$3,$4);'
+  },
+  original: [Error: SQLITE_CONSTRAINT: UNIQUE constraint failed: subjects.name] {
+    errno: 19,
+    code: 'SQLITE_CONSTRAINT',
+    sql: 'INSERT INTO `subjects` (`id`,`name`,`createdAt`,`updatedAt`) VALUES ($1,$2,$3,$4);'
+  },
+  fields: [ 'name' ],
+  sql: 'INSERT INTO `subjects` (`id`,`name`,`createdAt`,`updatedAt`) VALUES ($1,$2,$3,$4);'
+}
+MulterError: Unexpected field
+    at wrappedFileFilter (C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\multer\index.js:40:19)
+    at Multipart.<anonymous> (C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\multer\lib\make-middleware.js:109:7)
+    at Multipart.emit (node:events:519:28)
+    at HeaderParser.cb (C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\busboy\lib\types\multipart.js:358:14)
+    at HeaderParser.push (C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\busboy\lib\types\multipart.js:162:20)
+    at SBMH.ssCb [as _cb] (C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\busboy\lib\types\multipart.js:394:37)
+    at feed (C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\streamsearch\lib\sbmh.js:200:10)
+    at SBMH.push (C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\streamsearch\lib\sbmh.js:104:16)
+    at Multipart._write (C:\Users\clair\Documents\LearnVibe\LearnVibe\learnvibe-minimal\node_modules\busboy\lib\types\multipart.js:567:19)
+    at writeOrBuffer (node:internal/streams/writable:572:12)

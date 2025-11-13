@@ -1,0 +1,310 @@
+[INFO] 2025-10-14T08:45:33.450Z watermark: processJob start 7d4ed6c5-14bf-45db-be36-4aebb7f1cf01 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\dupfile.txt
+[ERROR] 2025-10-14T08:45:33.467Z watermark: file record not found dupfile.txt 7d4ed6c5-14bf-45db-be36-4aebb7f1cf01
+[ERROR] 2025-10-14T08:45:33.468Z watermark: processJob failed Error: file_record_not_found
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:33:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T08:46:20.720Z watermark: processJob start f20074ca-e9ef-4e7a-ba36-79c6419e9b03 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760431580346_single.txt
+[ERROR] 2025-10-14T08:46:20.817Z watermark: file record not found 1760431580346_single.txt f20074ca-e9ef-4e7a-ba36-79c6419e9b03
+[ERROR] 2025-10-14T08:46:20.817Z watermark: processJob failed Error: file_record_not_found
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:33:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T08:46:20.949Z watermark: processJob start 4ae2a48e-c2fe-4867-8ff6-0389016059a4 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760431580742_multi.bin
+[ERROR] 2025-10-14T08:46:21.393Z watermark: file record not found 1760431580742_multi.bin 4ae2a48e-c2fe-4867-8ff6-0389016059a4
+[ERROR] 2025-10-14T08:46:21.399Z watermark: processJob failed Error: file_record_not_found
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:33:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T08:46:21.651Z watermark: processJob start ca2e59ba-bbb5-4421-9ca6-25cc0ed87df8 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760431581419_single2.txt
+[ERROR] 2025-10-14T08:46:21.670Z watermark: file record not found 1760431581419_single2.txt ca2e59ba-bbb5-4421-9ca6-25cc0ed87df8
+[ERROR] 2025-10-14T08:46:21.671Z watermark: processJob failed Error: file_record_not_found
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:33:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T08:46:21.810Z watermark: processJob start 01cfaa5c-a200-49cf-95be-4d80dfe8e20b C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760431581672_multi2.bin
+[ERROR] 2025-10-14T08:46:21.816Z watermark: file record not found 1760431581672_multi2.bin 01cfaa5c-a200-49cf-95be-4d80dfe8e20b
+[ERROR] 2025-10-14T08:46:21.817Z watermark: processJob failed Error: file_record_not_found
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:33:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T08:46:22.568Z watermark: processJob start ceb7fa29-a0a9-48b5-bc80-2820e3c8b107 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760431582240_bigfile.bin
+[INFO] 2025-10-14T08:46:22.880Z watermark: processJob start x nonexistent.pdf
+[ERROR] 2025-10-14T08:46:22.976Z watermark: file record not found 1760431582240_bigfile.bin ceb7fa29-a0a9-48b5-bc80-2820e3c8b107
+[ERROR] 2025-10-14T08:46:22.979Z watermark: processJob failed Error: file_record_not_found
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:45:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:27:17)
+[ERROR] 2025-10-14T08:46:22.991Z watermark: file record not found nonexistent.pdf x
+[ERROR] 2025-10-14T08:46:22.992Z watermark: processJob failed Error: file_record_not_found
+    at Object.processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:33:13)
+    at Object.<anonymous> (C:\Users\clair\Documents\LearnVibe\LearnVibe\tests\unit\workers.test.js:5:3)
+[INFO] 2025-10-14T08:58:06.228Z watermark: processJob start 894f5f66-dd59-4e46-80c5-f10e38937943 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\dupfile.txt
+[ERROR] 2025-10-14T08:58:06.306Z watermark: file record not found dupfile.txt 894f5f66-dd59-4e46-80c5-f10e38937943
+[ERROR] 2025-10-14T08:58:06.306Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T08:58:07.116Z watermark: processJob start x nonexistent.pdf
+[ERROR] 2025-10-14T08:58:07.218Z watermark: file record not found nonexistent.pdf x
+[ERROR] 2025-10-14T08:58:07.218Z watermark: processJob failed Error: file_missing
+    at Object.processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.<anonymous> (C:\Users\clair\Documents\LearnVibe\LearnVibe\tests\unit\workers.test.js:5:3)
+[INFO] 2025-10-14T09:00:27.228Z watermark: processJob start 6d855a96-99ad-46f4-8ada-a41f20c0044a C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760432426907_single.txt
+[ERROR] 2025-10-14T09:00:27.343Z watermark: file record not found 1760432426907_single.txt 6d855a96-99ad-46f4-8ada-a41f20c0044a
+[ERROR] 2025-10-14T09:00:27.344Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T09:00:27.474Z watermark: processJob start 71d7b65a-df57-43b0-a7b4-32b88701bca2 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760432427244_multi.bin
+[ERROR] 2025-10-14T09:00:27.992Z watermark: file record not found 1760432427244_multi.bin 71d7b65a-df57-43b0-a7b4-32b88701bca2
+[ERROR] 2025-10-14T09:00:28.017Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T09:00:28.345Z watermark: processJob start 8e11902f-f0e5-45a2-a3cb-565a2c738c2a C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760432428062_single2.txt
+[ERROR] 2025-10-14T09:00:28.360Z watermark: file record not found 1760432428062_single2.txt 8e11902f-f0e5-45a2-a3cb-565a2c738c2a
+[ERROR] 2025-10-14T09:00:28.361Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T09:00:28.538Z watermark: processJob start 80be3eb7-d571-4566-8581-cd70d9d5145f C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760432428370_multi2.bin
+[ERROR] 2025-10-14T09:00:28.548Z watermark: file record not found 1760432428370_multi2.bin 80be3eb7-d571-4566-8581-cd70d9d5145f
+[ERROR] 2025-10-14T09:00:28.548Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T09:00:29.493Z watermark: processJob start 9b4fd0b4-72e3-4f72-be17-093d250c0cb9 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760432429090_bigfile.bin
+[ERROR] 2025-10-14T09:00:30.213Z watermark: file record not found 1760432429090_bigfile.bin 9b4fd0b4-72e3-4f72-be17-093d250c0cb9
+[ERROR] 2025-10-14T09:00:30.217Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:46:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:27:17)
+[INFO] 2025-10-14T09:01:27.056Z watermark: processJob start 2c1ca133-77ae-4ede-a786-0eb5fe88a9e7 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\dupfile.txt
+[ERROR] 2025-10-14T09:01:27.085Z watermark: file record not found dupfile.txt 2c1ca133-77ae-4ede-a786-0eb5fe88a9e7
+[ERROR] 2025-10-14T09:01:27.087Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T09:03:28.685Z watermark: processJob start 46849199-e8a7-477f-b60b-eaee9dd0c87f C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760432608448_single2.txt
+[ERROR] 2025-10-14T09:03:28.695Z watermark: file record not found 1760432608448_single2.txt 46849199-e8a7-477f-b60b-eaee9dd0c87f
+[ERROR] 2025-10-14T09:03:28.696Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T09:03:28.838Z watermark: processJob start 8386036b-8e6f-496a-80a5-bf028efe4cf1 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760432608702_multi2.bin
+[ERROR] 2025-10-14T09:03:28.847Z watermark: file record not found 1760432608702_multi2.bin 8386036b-8e6f-496a-80a5-bf028efe4cf1
+[ERROR] 2025-10-14T09:03:28.848Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T09:03:29.589Z watermark: processJob start fb29e3f5-bb76-49ec-85d2-b62dd897f616 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760432609198_single.txt
+[ERROR] 2025-10-14T09:03:29.661Z watermark: file record not found 1760432609198_single.txt fb29e3f5-bb76-49ec-85d2-b62dd897f616
+[ERROR] 2025-10-14T09:03:29.662Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T09:03:29.777Z watermark: processJob start 717cce6d-b5a6-4c68-a188-22c0c909e297 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760432609603_multi.bin
+[ERROR] 2025-10-14T09:03:30.232Z watermark: file record not found 1760432609603_multi.bin 717cce6d-b5a6-4c68-a188-22c0c909e297
+[ERROR] 2025-10-14T09:03:30.242Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-10-14T09:03:30.642Z watermark: processJob start a28766f7-03de-48e7-96ff-7ce6577734e3 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1760432610211_bigfile.bin
+[ERROR] 2025-10-14T09:03:31.257Z watermark: file record not found 1760432610211_bigfile.bin a28766f7-03de-48e7-96ff-7ce6577734e3
+[ERROR] 2025-10-14T09:03:31.261Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:46:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:27:17)
+[INFO] 2025-10-14T09:03:33.278Z watermark: processJob start x nonexistent.pdf
+[ERROR] 2025-10-14T09:03:33.341Z watermark: file record not found nonexistent.pdf x
+[ERROR] 2025-10-14T09:03:33.342Z watermark: processJob failed Error: file_missing
+    at Object.processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.<anonymous> (C:\Users\clair\Documents\LearnVibe\LearnVibe\tests\unit\workers.test.js:5:3)
+[INFO] 2025-11-01T07:19:55.601Z watermark: processJob start 125efd6e-b322-4ef8-8276-de40420bd184 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\dupfile.txt
+[ERROR] 2025-11-01T07:19:55.785Z watermark: file record not found dupfile.txt 125efd6e-b322-4ef8-8276-de40420bd184
+[ERROR] 2025-11-01T07:19:55.786Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-01T07:19:56.693Z watermark: processJob start x nonexistent.pdf
+[ERROR] 2025-11-01T07:19:56.999Z watermark: file record not found nonexistent.pdf x
+[ERROR] 2025-11-01T07:19:57.001Z watermark: processJob failed Error: file_missing
+    at Object.processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.<anonymous> (C:\Users\clair\Documents\LearnVibe\LearnVibe\tests\unit\workers.test.js:5:3)
+[INFO] 2025-11-01T07:24:22.489Z watermark: processJob start 9d1267c4-5781-48a5-b2aa-bc33bdbc4557 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1761981861927_single2.txt
+[ERROR] 2025-11-01T07:24:22.505Z watermark: file record not found 1761981861927_single2.txt 9d1267c4-5781-48a5-b2aa-bc33bdbc4557
+[ERROR] 2025-11-01T07:24:22.505Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-01T07:24:22.957Z watermark: processJob start f6064e3b-9b92-43ba-b2e0-8c67e13da245 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1761981862524_multi2.bin
+[ERROR] 2025-11-01T07:24:22.967Z watermark: file record not found 1761981862524_multi2.bin f6064e3b-9b92-43ba-b2e0-8c67e13da245
+[ERROR] 2025-11-01T07:24:22.968Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-01T07:24:23.987Z watermark: processJob start 66cff971-40f2-4e72-b6c3-0e410504adda C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1761981863555_single.txt
+[ERROR] 2025-11-01T07:24:24.096Z watermark: file record not found 1761981863555_single.txt 66cff971-40f2-4e72-b6c3-0e410504adda
+[ERROR] 2025-11-01T07:24:24.096Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-01T07:24:24.299Z watermark: processJob start a487a008-c5b8-4918-852e-7e93b9b6664b C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1761981864005_multi.bin
+[ERROR] 2025-11-01T07:24:24.973Z watermark: file record not found 1761981864005_multi.bin a487a008-c5b8-4918-852e-7e93b9b6664b
+[ERROR] 2025-11-01T07:24:24.985Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-01T07:24:25.469Z watermark: processJob start 7f31829b-45d0-4a25-8de9-18d55a876cf6 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1761981864928_bigfile.bin
+[ERROR] 2025-11-01T07:24:26.053Z watermark: file record not found 1761981864928_bigfile.bin 7f31829b-45d0-4a25-8de9-18d55a876cf6
+[ERROR] 2025-11-01T07:24:26.064Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:46:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:27:17)
+[INFO] 2025-11-01T07:32:35.054Z watermark: processJob start f4e1443e-491e-4cd8-ac18-f3af55972c8c C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\dupfile.txt
+[ERROR] 2025-11-01T07:32:35.261Z watermark: file record not found dupfile.txt f4e1443e-491e-4cd8-ac18-f3af55972c8c
+[ERROR] 2025-11-01T07:32:35.271Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-01T07:37:54.757Z watermark: processJob start 7d0af099-5b40-4c73-80d4-03e673837594 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\dupfile.txt
+[ERROR] 2025-11-01T07:37:54.841Z watermark: file record not found dupfile.txt 7d0af099-5b40-4c73-80d4-03e673837594
+[ERROR] 2025-11-01T07:37:54.867Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-01T07:38:51.718Z watermark: processJob start f40e096b-fac2-4ad9-bf84-217c906af0ba C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\dupfile.txt
+[ERROR] 2025-11-01T07:38:51.750Z watermark: file record not found dupfile.txt f40e096b-fac2-4ad9-bf84-217c906af0ba
+[ERROR] 2025-11-01T07:38:51.756Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-01T07:39:41.419Z watermark: processJob start 13f0ee9d-856d-4f95-990b-18bbc91be1de C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\dupfile.txt
+[ERROR] 2025-11-01T07:39:41.456Z watermark: file record not found dupfile.txt 13f0ee9d-856d-4f95-990b-18bbc91be1de
+[ERROR] 2025-11-01T07:39:41.462Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-11T17:09:21.776Z watermark: processJob start 1e7eb2cc-ed5a-43c0-92d2-0b594103b80f C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762880961275_single2.txt
+[ERROR] 2025-11-11T17:09:21.908Z watermark: file record not found 1762880961275_single2.txt 1e7eb2cc-ed5a-43c0-92d2-0b594103b80f
+[ERROR] 2025-11-11T17:09:21.910Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-11T17:09:22.159Z watermark: processJob start c5a47dc8-5a46-4098-8d7d-b9c5f10b308d C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762880961936_multi2.bin
+[ERROR] 2025-11-11T17:09:22.185Z watermark: file record not found 1762880961936_multi2.bin c5a47dc8-5a46-4098-8d7d-b9c5f10b308d
+[ERROR] 2025-11-11T17:09:22.186Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-11T17:09:35.340Z watermark: processJob start 5e9ba85c-4cbf-45bf-869b-f0d5015e78ce C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762880974380_single.txt
+[ERROR] 2025-11-11T17:09:35.468Z watermark: file record not found 1762880974380_single.txt 5e9ba85c-4cbf-45bf-869b-f0d5015e78ce
+[ERROR] 2025-11-11T17:09:35.470Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-11T17:09:35.701Z watermark: processJob start c79e45b2-bdc1-4fd0-a690-288f492c1358 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762880975359_multi.bin
+[ERROR] 2025-11-11T17:09:36.761Z watermark: file record not found 1762880975359_multi.bin c79e45b2-bdc1-4fd0-a690-288f492c1358
+[ERROR] 2025-11-11T17:09:36.804Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-11T17:09:37.392Z watermark: processJob start 2b2cee9d-ae58-450c-90d4-222ccaa16044 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762880976733_bigfile.bin
+[INFO] 2025-11-11T17:09:38.198Z watermark: processJob start x nonexistent.pdf
+[ERROR] 2025-11-11T17:09:38.447Z watermark: file record not found 1762880976733_bigfile.bin 2b2cee9d-ae58-450c-90d4-222ccaa16044
+[ERROR] 2025-11-11T17:09:38.452Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:46:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:27:17)
+[ERROR] 2025-11-11T17:09:38.465Z watermark: file record not found nonexistent.pdf x
+[ERROR] 2025-11-11T17:09:38.466Z watermark: processJob failed Error: file_missing
+    at Object.processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.<anonymous> (C:\Users\clair\Documents\LearnVibe\LearnVibe\tests\unit\workers.test.js:5:3)
+[INFO] 2025-11-11T17:44:22.967Z watermark: processJob start c373d370-5d9d-45f2-89e5-061c942fb608 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762883062629_single.txt
+[ERROR] 2025-11-11T17:44:23.139Z watermark: file record not found 1762883062629_single.txt c373d370-5d9d-45f2-89e5-061c942fb608
+[ERROR] 2025-11-11T17:44:23.139Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-11T17:44:23.254Z watermark: processJob start 5aa1a4f4-4f53-416f-9cf9-63265639b63c C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762883063045_multi.bin
+[ERROR] 2025-11-11T17:44:23.701Z watermark: file record not found 1762883063045_multi.bin 5aa1a4f4-4f53-416f-9cf9-63265639b63c
+[ERROR] 2025-11-11T17:44:23.708Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-11T17:44:23.966Z watermark: processJob start 3b808dad-1ce0-49b4-88ca-6b4be7232750 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762883063727_single2.txt
+[ERROR] 2025-11-11T17:44:23.976Z watermark: file record not found 1762883063727_single2.txt 3b808dad-1ce0-49b4-88ca-6b4be7232750
+[ERROR] 2025-11-11T17:44:23.976Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-11T17:44:24.131Z watermark: processJob start 60e22e41-cca0-4af9-a8e9-0e1ab0941e5e C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762883063987_multi2.bin
+[ERROR] 2025-11-11T17:44:24.138Z watermark: file record not found 1762883063987_multi2.bin 60e22e41-cca0-4af9-a8e9-0e1ab0941e5e
+[ERROR] 2025-11-11T17:44:24.138Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-11T17:44:24.831Z watermark: processJob start 5090375a-c3fc-49b4-a198-3a08779a29c0 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762883064491_bigfile.bin
+[INFO] 2025-11-11T17:44:25.394Z watermark: processJob start x nonexistent.pdf
+[ERROR] 2025-11-11T17:44:25.437Z watermark: file record not found 1762883064491_bigfile.bin 5090375a-c3fc-49b4-a198-3a08779a29c0
+[ERROR] 2025-11-11T17:44:25.444Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:46:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:27:17)
+[ERROR] 2025-11-11T17:44:25.553Z watermark: file record not found nonexistent.pdf x
+[ERROR] 2025-11-11T17:44:25.554Z watermark: processJob failed Error: file_missing
+    at Object.processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.<anonymous> (C:\Users\clair\Documents\LearnVibe\LearnVibe\tests\unit\workers.test.js:5:3)
+[INFO] 2025-11-11T19:23:45.181Z watermark: processJob start 32b8f789-b5fd-4936-b8b2-6ce3edb109d2 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762889024816_single.txt
+[ERROR] 2025-11-11T19:23:45.329Z watermark: file record not found 1762889024816_single.txt 32b8f789-b5fd-4936-b8b2-6ce3edb109d2
+[ERROR] 2025-11-11T19:23:45.330Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-11T19:23:45.528Z watermark: processJob start d2ad6623-7003-4303-9277-faf443a446a8 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762889025257_multi.bin
+[ERROR] 2025-11-11T19:23:48.616Z watermark: file record not found 1762889025257_multi.bin d2ad6623-7003-4303-9277-faf443a446a8
+[ERROR] 2025-11-11T19:23:48.836Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-11T19:23:49.447Z watermark: processJob start 99b63985-3bb2-4f21-bda1-a8fd8a1fae94 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762889028936_single2.txt
+[ERROR] 2025-11-11T19:23:49.465Z watermark: file record not found 1762889028936_single2.txt 99b63985-3bb2-4f21-bda1-a8fd8a1fae94
+[ERROR] 2025-11-11T19:23:49.465Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-11T19:23:49.861Z watermark: processJob start 9f3ac3c6-769e-41ed-afcd-91e6411e2fe2 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762889029471_multi2.bin
+[ERROR] 2025-11-11T19:23:49.893Z watermark: file record not found 1762889029471_multi2.bin 9f3ac3c6-769e-41ed-afcd-91e6411e2fe2
+[ERROR] 2025-11-11T19:23:49.894Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-11T19:23:51.000Z watermark: processJob start 039972d1-a52d-44d2-9fd5-e8935aaf3d0f C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762889030399_bigfile.bin
+[INFO] 2025-11-11T19:23:51.465Z watermark: processJob start x nonexistent.pdf
+[ERROR] 2025-11-11T19:23:51.498Z watermark: file record not found 1762889030399_bigfile.bin 039972d1-a52d-44d2-9fd5-e8935aaf3d0f
+[ERROR] 2025-11-11T19:23:51.514Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:46:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:27:17)
+[ERROR] 2025-11-11T19:23:51.635Z watermark: file record not found nonexistent.pdf x
+[ERROR] 2025-11-11T19:23:51.636Z watermark: processJob failed Error: file_missing
+    at Object.processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.<anonymous> (C:\Users\clair\Documents\LearnVibe\LearnVibe\tests\unit\workers.test.js:5:3)
+[INFO] 2025-11-12T11:28:36.209Z watermark: processJob start b1559c7a-fe1c-4554-bd04-b67fa85fe1f8 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762946915738_single2.txt
+[ERROR] 2025-11-12T11:28:36.287Z watermark: file record not found 1762946915738_single2.txt b1559c7a-fe1c-4554-bd04-b67fa85fe1f8
+[ERROR] 2025-11-12T11:28:36.288Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-12T11:28:36.720Z watermark: processJob start 62343e69-1754-4c94-9323-8fb4d9bcd1b5 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762946916313_multi2.bin
+[ERROR] 2025-11-12T11:28:36.728Z watermark: file record not found 1762946916313_multi2.bin 62343e69-1754-4c94-9323-8fb4d9bcd1b5
+[ERROR] 2025-11-12T11:28:36.728Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-12T11:28:59.490Z watermark: processJob start e1c811d4-3587-4034-b01d-74a0df8915f8 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762946935562_single.txt
+[ERROR] 2025-11-12T11:28:59.740Z watermark: file record not found 1762946935562_single.txt e1c811d4-3587-4034-b01d-74a0df8915f8
+[ERROR] 2025-11-12T11:28:59.740Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-12T11:29:05.078Z watermark: processJob start d8fc398e-10d3-4e2f-b9ba-216b56944975 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762946939498_multi.bin
+[ERROR] 2025-11-12T11:29:05.714Z watermark: file record not found 1762946939498_multi.bin d8fc398e-10d3-4e2f-b9ba-216b56944975
+[ERROR] 2025-11-12T11:29:05.814Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-12T11:29:06.791Z watermark: processJob start 0d9c4e9e-14ab-4bb3-b62f-327ea7da5c76 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762946945691_bigfile.bin
+[ERROR] 2025-11-12T11:29:08.023Z watermark: file record not found 1762946945691_bigfile.bin 0d9c4e9e-14ab-4bb3-b62f-327ea7da5c76
+[ERROR] 2025-11-12T11:29:08.028Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:46:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:27:17)
+[INFO] 2025-11-12T11:29:09.835Z watermark: processJob start x nonexistent.pdf
+[ERROR] 2025-11-12T11:29:09.929Z watermark: file record not found nonexistent.pdf x
+[ERROR] 2025-11-12T11:29:09.929Z watermark: processJob failed Error: file_missing
+    at Object.processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.<anonymous> (C:\Users\clair\Documents\LearnVibe\LearnVibe\tests\unit\workers.test.js:5:3)
+[INFO] 2025-11-12T12:08:20.227Z watermark: processJob start aeb0070f-cedf-411f-998f-a86993aa434f C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762949299740_single.txt
+[ERROR] 2025-11-12T12:08:20.539Z watermark: file record not found 1762949299740_single.txt aeb0070f-cedf-411f-998f-a86993aa434f
+[ERROR] 2025-11-12T12:08:20.546Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-12T12:08:20.770Z watermark: processJob start 810c76b0-18ec-453c-bb14-b93a8d7271f4 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762949300459_multi.bin
+[ERROR] 2025-11-12T12:08:21.620Z watermark: file record not found 1762949300459_multi.bin 810c76b0-18ec-453c-bb14-b93a8d7271f4
+[ERROR] 2025-11-12T12:08:21.631Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-12T12:09:40.358Z watermark: processJob start e3df9288-c409-4da6-90af-570c072fc975 C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762949379794_single2.txt
+[ERROR] 2025-11-12T12:09:40.377Z watermark: file record not found 1762949379794_single2.txt e3df9288-c409-4da6-90af-570c072fc975
+[ERROR] 2025-11-12T12:09:40.386Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-12T12:09:40.826Z watermark: processJob start 43c5e56c-99c1-4248-bbfd-89900e51704c C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762949380412_multi2.bin
+[ERROR] 2025-11-12T12:09:41.584Z watermark: file record not found 1762949380412_multi2.bin 43c5e56c-99c1-4248-bbfd-89900e51704c
+[ERROR] 2025-11-12T12:09:41.590Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:19:20)
+[INFO] 2025-11-12T12:09:42.127Z watermark: processJob start 1a215aed-996b-496a-8dad-29a34441cf0d C:\Users\clair\Documents\LearnVibe\LearnVibe\uploads\1762949381624_bigfile.bin
+[ERROR] 2025-11-12T12:10:07.706Z watermark: file record not found 1762949381624_bigfile.bin 1a215aed-996b-496a-8dad-29a34441cf0d
+[ERROR] 2025-11-12T12:10:07.712Z watermark: processJob failed Error: file_missing
+    at processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:46:13)
+    at Object.publish (C:\Users\clair\Documents\LearnVibe\LearnVibe\jobs\publishWatermark.js:27:17)
+[INFO] 2025-11-12T12:10:09.456Z watermark: processJob start x nonexistent.pdf
+[ERROR] 2025-11-12T12:10:09.642Z watermark: file record not found nonexistent.pdf x
+[ERROR] 2025-11-12T12:10:09.650Z watermark: processJob failed Error: file_missing
+    at Object.processJob (C:\Users\clair\Documents\LearnVibe\LearnVibe\workers\watermarkWorker.js:34:13)
+    at Object.<anonymous> (C:\Users\clair\Documents\LearnVibe\LearnVibe\tests\unit\workers.test.js:5:3)

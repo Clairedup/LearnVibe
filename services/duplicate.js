@@ -23,6 +23,7 @@ exports.isDuplicate = async (file) => {
 
 exports.recordHash = async (contentId, filePath) => {
   const hash = await exports.computeHash(filePath);
+  try{ console.log('[duplicate] recordHash', { contentId, filePath, hash }); }catch(e){}
   const content = await Content.findByPk(contentId);
   if (content){ content.fileHash = hash; await content.save(); }
   return hash;

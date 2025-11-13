@@ -1,0 +1,126 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LearnVibe - Dashboard</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:0;padding:0;background:#f5f7fb;color:#111}
+    .container{max-width:900px;margin:24px auto;padding:24px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    .subject{border:1px solid #eee;padding:12px;margin-bottom:12px;border-radius:6px}
+    .tutor{padding:8px;border-top:1px dashed #eee}
+    .resource{padding:6px}
+    input,select,textarea{width:100%;padding:8px;margin-top:6px;border-radius:6px;border:1px solid #d1d5db}
+    button{margin-top:8px;background:#2563eb;color:#fff;border:none;padding:8px 10px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <h2>Dashboard</h2>
+    <div id="status"></div>
+    <div id="subjects"></div>
+  </div>
+
+  <script>
+    (function(){
+      const API_BASE = window.API_BASE || window.location.origin.replace(/:\\d+$/, ':3001');
+      const token = localStorage.getItem('lv_token');
+      const app = document.getElementById('app');
+      const status = document.getElementById('status');
+      const subjectsEl = document.getElementById('subjects');
+
+      if (!token){ window.location.href = 'login.html'; }
+
+      async function api(path, opts={}){
+        const headers = opts.headers || {};
+        if (token) headers['Authorization'] = 'Bearer ' + token;
+        const res = await fetch(API_BASE + path, Object.assign({}, opts, { headers }));
+        const body = await res.json().catch(()=>null);
+        return { status: res.status, ok: res.ok, body };
+      }
+
+      function el(tag, attrs, ...children){
+        const e = document.createElement(tag);
+        attrs = attrs || {};
+        Object.keys(attrs).forEach(k=>{ if(k==='className') e.className = attrs[k]; else if(k==='html') e.innerHTML = attrs[k]; else e.setAttribute(k, attrs[k]); });
+        children.forEach(c=>{ if(c==null) return; if(typeof c === 'string') e.appendChild(document.createTextNode(c)); else e.appendChild(c); });
+        return e;
+      }
+
+      async function render(){
+        status.innerHTML = 'Loading...';
+        const meR = await api('/me');
+        if (!meR.ok){ localStorage.removeItem('lv_token'); window.location.href = 'login.html'; return; }
+        const me = meR.body;
+        status.innerHTML = `Logged in as <strong>${me.name}</strong> (${me.role}) <button id=logout>Logout</button>`;
+        document.getElementById('logout').onclick = ()=>{ localStorage.removeItem('lv_token'); window.location.href='login.html'; };
+
+        const subsR = await api('/subjects');
+        const subjects = subsR.ok ? subsR.body : [];
+        subjectsEl.innerHTML = '';
+
+        for(const s of subjects){
+          const box = el('div',{className:'subject'});
+          box.appendChild(el('h3',null,s.name));
+
+          // tutors for subject
+          const tutorsR = await api(`/subjects/${s.id}/tutors`);
+          const tutors = tutorsR.ok ? tutorsR.body : [];
+          if (tutors.length===0) box.appendChild(el('div',null,'No tutors'));
+
+          for(const t of tutors){
+            const tutorDiv = el('div',{className:'tutor'});
+            tutorDiv.appendChild(el('strong',null,t.name));
+            if (t.bio) tutorDiv.appendChild(el('div',null,t.bio));
+
+            // resources for subject - endpoint returns resources linked to subject
+            const resR = await api(`/subjects/${s.id}/resources`);
+            const resources = resR.ok ? (resR.body || []).filter(r=> r.User && r.User.id === t.id) : [];
+            if (resources.length>0){
+              const list = el('div');
+              for(const r of resources){
+                const link = el('a',{href:'/resources/'+r.filename,target:'_blank'}, r.original_name || r.filename);
+                list.appendChild(el('div',{className:'resource'}, link, ' ', el('span',{className:'muted'}, new Date(r.upload_time).toLocaleString())));
+              }
+              tutorDiv.appendChild(list);
+            } else {
+              tutorDiv.appendChild(el('div',null,'No resources for this tutor in this subject.'));
+            }
+
+            // upload form for this tutor if current user is the tutor
+            if (me.role === 'tutor' && me.id === t.id){
+              const fileInput = el('input',{type:'file',id:'file-'+s.id});
+              const uploadBtn = el('button',{type:'button'},'Upload to this subject');
+              const out = el('div');
+              uploadBtn.addEventListener('click', async ()=>{
+                if (!fileInput.files || fileInput.files.length===0) return alert('Choose a file');
+                const f = fileInput.files[0];
+                const fd = new FormData();
+                fd.append('file', f);
+                // attach subject id
+                fd.append('subjectIds', JSON.stringify([s.id]));
+                const resp = await fetch(API_BASE + '/resources/upload', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token }, body: fd });
+                const body = await resp.json().catch(()=>null);
+                out.textContent = JSON.stringify({ status: resp.status, body });
+                // re-render to show new resource
+                render();
+              });
+              tutorDiv.appendChild(el('div',null, fileInput, uploadBtn, out));
+            }
+
+            box.appendChild(tutorDiv);
+          }
+
+          subjectsEl.appendChild(box);
+        }
+
+        status.innerHTML += ' <button id=refresh>Refresh</button>';
+        document.getElementById('refresh').onclick = ()=> render();
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
+

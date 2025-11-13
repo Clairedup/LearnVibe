@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LearnVibe (Minimal) - Login</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:0;padding:0;background:#f5f7fb;color:#111}
+    .container{max-width:480px;margin:48px auto;padding:24px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    label{display:block;margin-top:12px}
+    input{width:100%;padding:8px;margin-top:6px;border-radius:6px;border:1px solid #d1d5db}
+    button{margin-top:16px;background:#2563eb;color:#fff;border:none;padding:10px 14px;border-radius:6px}
+    .muted{color:#6b7280;font-size:0.9rem}
+    .result{margin-top:12px;padding:10px;background:#eef2ff;border-radius:6px}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+    (function(){
+      const API_BASE = window.API_BASE || window.location.origin.replace(/:\\d+$/, ':3001');
+      const root = document.getElementById('root');
+
+      function el(tag, attrs, ...children){
+        const e = document.createElement(tag);
+        attrs = attrs || {};
+        Object.keys(attrs).forEach(k=>{ if(k==='className') e.className = attrs[k]; else if(k==='html') e.innerHTML = attrs[k]; else e.setAttribute(k, attrs[k]); });
+        children.forEach(c=>{ if(c==null) return; if(typeof c === 'string') e.appendChild(document.createTextNode(c)); else e.appendChild(c); });
+        return e;
+      }
+
+      function formHTML(){
+        const name = el('input',{type:'text',placeholder:'Name',id:'name',required:true});
+        const email = el('input',{type:'email',placeholder:'Email',id:'email',required:true});
+        const password = el('input',{type:'password',placeholder:'Password',id:'password',required:true});
+        const role = el('select',{id:'role'});
+        role.appendChild(el('option',{value:'student'},'Student'));
+        role.appendChild(el('option',{value:'tutor'},'Tutor'));
+        const loginBtn = el('button',{type:'button',id:'loginBtn'},'Login');
+        const signupBtn = el('button',{type:'button',id:'signupBtn'},'Sign up');
+        const msg = el('div',{id:'msg',className:'result'});
+
+        loginBtn.addEventListener('click', async ()=>{
+          msg.textContent = '';
+          try{
+            const res = await fetch(API_BASE + '/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ email: email.value, password: password.value })});
+            const body = await res.json().catch(()=>({}));
+            if (res.ok && body.token){ localStorage.setItem('lv_token', body.token); window.location.href = 'dashboard.html'; return; }
+            msg.textContent = JSON.stringify(body);
+          }catch(e){ msg.textContent = String(e); }
+        });
+
+        signupBtn.addEventListener('click', async ()=>{
+          msg.textContent = '';
+          try{
+            const res = await fetch(API_BASE + '/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ name: name.value || email.value.split('@')[0], email: email.value, password: password.value, role: role.value })});
+            const body = await res.json().catch(()=>({}));
+            msg.textContent = JSON.stringify({ status: res.status, body });
+            if (res.status === 201){ alert('Signup successful. You can now log in.'); }
+          }catch(e){ msg.textContent = String(e); }
+        });
+
+        const wrap = el('div',{className:'container'});
+        wrap.appendChild(el('h2',null,'Login / Signup'));
+        wrap.appendChild(name); wrap.appendChild(email); wrap.appendChild(password); wrap.appendChild(role);
+        wrap.appendChild(el('div',null, loginBtn, ' ', signupBtn));
+        wrap.appendChild(msg);
+        wrap.appendChild(el('p',null, el('a',{href:'index.html'},'Back to home')));
+        return wrap;
+      }
+
+      root.appendChild(formHTML());
+    })();
+  </script>
+</body>
+</html>

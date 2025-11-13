@@ -17,7 +17,15 @@
     "worker": "node workers/similarityWorker.js",
     "worker:video": "node bin/run-video-worker.js",
     "verify:downloads": "node scripts/run-all-downloadlinks.js",
+    "start:workers": "node bin/run-watermark-worker.js",
+    "start:all-workers": "node bin/run-watermark-worker.js & node bin/run-video-worker.js || true",
+    "start:workers:prod": "cross-env NODE_ENV=production CREATE_QUEUES=true node bin/run-watermark-worker-prod.js",
+    "start:all-workers:prod": "cross-env NODE_ENV=production CREATE_QUEUES=true node bin/run-watermark-worker-prod.js & cross-env NODE_ENV=production CREATE_QUEUES=true node bin/run-publish-worker-prod.js || true",
+    "migrate:prod": "cross-env NODE_ENV=production npx sequelize-cli db:migrate",
+    "db:migrate:production": "cross-env NODE_ENV=production npx sequelize-cli db:migrate",
+    "start:prod": "cross-env NODE_ENV=production node index.js",
     "test": "cross-env NODE_ENV=test jest --runInBand",
+    "setup:folders": "node setupFolders.js",
     "test:embeddings": "cross-env NODE_ENV=test jest tests/unit/embeddings.batch.test.js --runInBand"
   },
   "engines": {
@@ -46,9 +54,13 @@
     "prom-client": "^14.0.1",
     "sequelize": "^6.32.1"
   },
+  "optionalDependencies": {
+    "axios": "^1.4.0"
+  },
   "devDependencies": {
     "cross-env": "^7.0.3",
     "jest": "^29.6.1",
+    "jest-junit": "^16.0.0",
     "sequelize-cli": "^6.6.1",
     "sqlite3": "^5.1.6",
     "supertest": "^7.1.4"

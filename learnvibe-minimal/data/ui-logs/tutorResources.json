@@ -1,0 +1,4 @@
+{
+  "statusCode": 200,
+  "body": "[{\"id\":\"b7c18f0a-8125-4460-b032-0d50f926d4fe\",\"filename\":\"1762593487911-e2e_sample.txt\",\"original_name\":\"e2e_sample.txt\",\"upload_time\":\"2025-11-08T09:18:07.914Z\",\"Subjects\":[{\"id\":\"98e13e46-c579-4e8d-8fcd-b977d4e4be32\",\"name\":\"Math\",\"ResourceSubject\":{\"id\":\"1b42dc98-0c6a-42d6-866a-64c107e4b119\",\"createdAt\":\"2025-11-08T09:18:08.083Z\",\"updatedAt\":\"2025-11-08T09:18:08.083Z\",\"ResourceId\":\"b7c18f0a-8125-4460-b032-0d50f926d4fe\",\"SubjectId\":\"98e13e46-c579-4e8d-8fcd-b977d4e4be32\"}}]}]"
+}

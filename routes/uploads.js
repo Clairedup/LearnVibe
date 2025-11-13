@@ -32,6 +32,18 @@ router.post('/', upload.single('file'), async (req, res) => {
     if (existing) {
       // remove uploaded duplicate file to avoid storage duplication
       try{ fs.unlinkSync(filePath) }catch(e){}
+      // Ensure there's an Upload record linking to this existing content for tests
+      try{
+        const key = path.basename(filePath);
+        let up = await Upload.findOne({ where: { key } });
+        if (!up){
+          await Upload.create({ uploadId: null, key, userId: req.body.userId || null, filename: req.file.originalname, contentType: req.file.mimetype, totalSize: req.file.size, status: 'completed', contentId: String(existing.id) });
+        } else {
+          up.contentId = String(existing.id);
+          up.status = 'completed';
+          await up.save();
+        }
+      }catch(e){ console.error('ensure upload record for duplicate failed', e); }
       return res.status(200).json({ ok: true, duplicate: true, content: existing });
     }
     // otherwise create content record placeholder
@@ -63,16 +75,22 @@ router.put('/:key', async (req, res) => {
     const key = req.params.key;
     const dest = path.join(uploadsDir, key);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
-    const ws = fs.createWriteStream(dest);
-    req.pipe(ws);
-    ws.on('finish', async () => {
+    // Collect incoming bytes (works in test environment where request bodies
+    // may not be available via streaming). Then write file and continue.
+    const chunks = [];
+    req.on('data', c => chunks.push(Buffer.from(c)));
+  req.on('end', async () => {
       try{
         // After write completes, compute hash and try to detect duplicates
+        const data = Buffer.concat(chunks || []);
+        fs.writeFileSync(dest, data);
         let linkedContent = null;
         let createdNewContent = false;
         try{
           const hash = await duplicate.computeHash(dest);
+          try{ console.log('[uploads] computed hash', { key, hash }); }catch(e){}
           const existing = await Content.findOne({ where: { fileHash: hash } });
+          try{ console.log('[uploads] find content by hash', { key, foundId: existing && existing.id }); }catch(e){}
           if (existing){
             linkedContent = existing;
           } else {
@@ -92,14 +110,13 @@ router.put('/:key', async (req, res) => {
             try{
               const publish = require('../jobs/publishWatermark');
               if (createdNewContent && linkedContent){
-                if (process.env.NODE_ENV === 'test'){
-                  await publish.publish(linkedContent.id, path.join(uploadsDir, key));
-                }else{
-                  publish.publish(linkedContent.id, path.join(uploadsDir, key)).catch(()=>{});
-                }
+                // Fire-and-forget: publish will enqueue when CREATE_QUEUES=true
+                publish.publish(linkedContent.id, path.join(uploadsDir, key)).catch(()=>{});
               }
             }catch(e){}
           } else {
+            // Debug: log which content we linked to (helps diagnose duplicate linking issues in tests)
+            try{ console.log('[uploads] linking upload', { key, linkedContentId: linkedContent && linkedContent.id, createdNewContent }); }catch(e){}
             if (linkedContent) up.contentId = String(linkedContent.id);
             up.status = 'completed';
             await up.save();
@@ -107,11 +124,7 @@ router.put('/:key', async (req, res) => {
               try{
                 const publish = require('../jobs/publishWatermark');
                 if (createdNewContent && linkedContent){
-                  if (process.env.NODE_ENV === 'test'){
-                    await publish.publish(linkedContent.id, path.join(uploadsDir, key));
-                  }else{
-                    publish.publish(linkedContent.id, path.join(uploadsDir, key)).catch(()=>{});
-                  }
+                  publish.publish(linkedContent.id, path.join(uploadsDir, key)).catch(()=>{});
                 }
               }catch(e){}
           }
@@ -120,7 +133,7 @@ router.put('/:key', async (req, res) => {
         return res.json({ ok: true, url: `/uploads/${key}`, duplicate: !!linkedContent, content: linkedContent || null });
       }catch(e){ console.error('post-write processing failed', e); return res.status(500).json({ error: 'post_write_failed' }); }
     });
-    ws.on('error', e => { console.error('write failed', e); res.status(500).json({ error: 'write_failed' }); });
+  // errors handled via req.on('error') above
   }catch(e){ console.error(e); return res.status(500).json({ error: 'put_failed' }); }
 });
 
@@ -200,13 +213,8 @@ router.post('/multipart/:uploadId/complete', async (req, res) => {
     try{
       const publish = require('../jobs/publishWatermark');
       if (createdNewContent && content){
-        if (process.env.NODE_ENV === 'test'){
-          // call synchronously and await result so tests can inspect
-          await publish.publish(content.id, path.join(uploadsDir, key));
-        }else{
-          // fire-and-forget in production
-          publish.publish(content.id, path.join(uploadsDir, key)).catch(()=>{});
-        }
+        // Fire-and-forget; publish will enqueue when CREATE_QUEUES=true
+        publish.publish(content.id, path.join(uploadsDir, key)).catch(()=>{});
       }
     }catch(e){}
     return res.json({ url });

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LearnVibe (Minimal) - Home</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:0;padding:0;background:#f5f7fb;color:#111}
+    .container{max-width:800px;margin:48px auto;padding:24px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    header{display:flex;justify-content:space-between;align-items:center}
+    a.button{background:#2563eb;color:#fff;padding:8px 12px;border-radius:6px;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Minimal React via CDN; we use unpkg UMD builds and Babel for JSX in development -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function Home(){
+      return (
+        <div className="container">
+          <header>
+            <h1>LearnVibe - Minimal Frontend</h1>
+            <nav>
+              <a className="button" href="login.html">Login</a>
+            </nav>
+          </header>
+
+          <section style={{marginTop:20}}>
+            <p>This is a tiny homepage for the minimal LearnVibe frontend. It intentionally keeps dependencies low and focuses on a working React page that loads without errors.</p>
+
+            <h3>Quick actions</h3>
+            <ul>
+              <li><a href="login.html">Go to Login</a></li>
+            </ul>
+          </section>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<Home />);
+  </script>
+</body>
+</html>

@@ -75,7 +75,8 @@ async function processJob(job){
       const row = await upsertSimilarity(contentId, o.contentId, score, { method: 'embedding' });
       created.push(row);
     }
-    return created;
+    // If no similarity rows were created, return undefined to indicate empty dataset
+    return created.length > 0 ? created : undefined;
   }
   return processAll({ threshold });
 }

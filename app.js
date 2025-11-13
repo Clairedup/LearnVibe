@@ -15,7 +15,12 @@ if (process.env.SENTRY_DSN){
 }
 
 const app = express();
-app.use(bodyParser());
+// Apply JSON body parser to API routes but skip raw file upload endpoints
+app.use((req, res, next) => {
+	// Skip JSON parser for upload and content raw endpoints which expect streamed bytes
+	if (req.path.startsWith('/uploads') || req.path.startsWith('/content') || req.path.startsWith('/download')) return next();
+	return bodyParser()(req, res, next);
+});
 
 // Security headers (helmet) - optional if package is installed
 try{
@@ -54,6 +59,9 @@ app.use((req, res, next) => {
 	next();
 });
 
+// parse urlencoded for admin form posts
+app.use(express.urlencoded({ extended: false }));
+
 // session accessor for logging (x-session-id or cookie fallback)
 try{ const accessSession = require('./middleware/accessSession'); app.use(accessSession); }catch(e){ console.warn('accessSession middleware failed to load', e.message || e); }
 
@@ -81,6 +89,10 @@ app.use('/content', contentRoutes);
 const uploadsRoutes = require('./routes/uploads');
 app.use(`${apiPrefix}/uploads`, uploadsRoutes);
 app.use('/uploads', uploadsRoutes);
+// legacy/simple single-file upload endpoint
+const simpleUpload = require('./routes/upload');
+app.use(`${apiPrefix}`, simpleUpload);
+app.use('/', simpleUpload);
 const enrollmentsRoutes = require('./routes/enrollments');
 app.use(`${apiPrefix}/enrollments`, enrollmentsRoutes);
 app.use('/enrollments', enrollmentsRoutes);
@@ -90,6 +102,9 @@ app.use('/homeschool', homeschoolRoutes);
 const adminRoutes = require('./routes/admin');
 app.use(`${apiPrefix}/admin`, adminRoutes);
 app.use('/admin', adminRoutes);
+// flagged admin UI
+try{ const adminFlagged = require('./routes/adminFlagged'); app.use('/', adminFlagged); }catch(e){ console.warn('adminFlagged route failed to mount', e.message || e) }
+try{ app.use(`${apiPrefix}`, require('./routes/adminFlagged')); }catch(e){}
 const tutorsRoutes = require('./routes/tutors');
 app.use(`${apiPrefix}/tutors`, tutorsRoutes);
 app.use('/tutors', tutorsRoutes);
@@ -154,6 +169,37 @@ try{
 }catch(e){ /* metrics not installed */ }
 
 app.get('/', (req, res) => res.json({ ok: true, env: process.env.NODE_ENV || 'development' }));
+
+// Signed download route for watermarked files
+app.get('/download/:fileId', async (req, res) => {
+	try{
+		const { File } = require('./models');
+		const crypto = require('crypto');
+		const key = process.env.DATA_ENCRYPTION_KEY || process.env.JWT_SECRET;
+		const f = await File.findByPk(req.params.fileId);
+		if (!f) return res.status(404).json({ error: 'not_found' });
+
+		// Verify signature when in production
+		if (process.env.NODE_ENV === 'production'){
+		  const sig = req.query.sig || '';
+		  const expires = parseInt(req.query.expires || '0');
+		  if (!sig || !expires) return res.status(403).json({ error: 'missing_signature' });
+		  if (Date.now() > expires) return res.status(403).json({ error: 'expired' });
+		  const hmac = crypto.createHmac('sha256', key || 'fallback_key');
+		  hmac.update(String(req.params.fileId) + '|' + String(expires));
+		  const expected = hmac.digest('hex');
+		  if (!crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(sig))) return res.status(403).json({ error: 'invalid_signature' });
+		}
+
+		// serve watermarked copy if exists in storage/watermarked/<id>-<filename>
+		const wmPath = require('path').join(__dirname, 'storage', 'watermarked', `${f.id}-${f.filename}`);
+		if (require('fs').existsSync(wmPath)) return res.sendFile(wmPath);
+		// fallback to original file
+		const orig = require('path').join(__dirname, f.file_path.replace(/^\//,''));
+		if (require('fs').existsSync(orig)) return res.sendFile(orig);
+		return res.status(404).json({ error: 'file_missing' });
+	}catch(e){ console.error(e); return res.status(500).json({ error: 'server_error' }); }
+});
 
 // health endpoint for uptime monitors
 app.get('/health', async (req, res) => {

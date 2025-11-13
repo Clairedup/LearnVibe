@@ -1,0 +1,26 @@
+{
+  "name": "learnvibe-minimal",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node backend/app.js",
+    "start:open": "cmd /c start \"\" \"http://localhost:3001/\" && node backend/app.js",
+    "check": "node scripts/check-health.js",
+    "start-all": "concurrently \"npm:start\" \"node frontend/server.js\"",
+    "start:with-check": "concurrently \"cmd /c start \"\" \"http://localhost:3001/\"\" \"node backend/app.js\" \"node scripts/check-health.js\""
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.0",
+    "learnvibe": "file:..",
+    "multer": "^1.4.5-lts.1",
+    "puppeteer-core": "^20.9.0",
+    "sequelize": "^6.32.1",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  }
+}

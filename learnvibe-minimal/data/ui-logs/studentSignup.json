@@ -1,0 +1,4 @@
+{
+  "statusCode": 201,
+  "body": "{\"id\":\"0332a01a-9d29-4742-b892-b7b0aea9c4c2\",\"name\":\"e2e.student\",\"email\":\"e2e.student+1762593485152@example.com\",\"role\":\"student\"}"
+}

@@ -1,0 +1,4 @@
+{
+  "statusCode": 200,
+  "body": "{\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyNmU1MDgzYy01MmNlLTQ5OGUtYjA5OS1kZjJlMmEyMGEzY2YiLCJyb2xlIjoidHV0b3IiLCJlbWFpbCI6ImUyZS50dXRvcisxNzYyNTkzNDg1MTUyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzYyNTkzNDg3LCJleHAiOjE3NjMxOTgyODd9.VfCx2vCvnFmPAUgbfIe4QC6q--aOcWmR6F-BXbiWitQ\"}"
+}

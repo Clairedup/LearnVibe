@@ -1,0 +1,4 @@
+{
+  "statusCode": 409,
+  "body": "{\"error\":\"duplicate\",\"message\":\"This file already exists.\"}"
+}

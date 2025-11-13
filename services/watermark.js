@@ -35,15 +35,15 @@ async function applyPdfWatermark(inputPath, outputPath, watermarkText = 'LearnVi
   return outputPath;
 }
 
-async function applyVideoWatermark(inputPath, outputPath){
+async function applyVideoWatermark(inputPath, outputPath, watermarkText = 'LearnVibe'){
   // Try to run ffmpeg with a text watermark overlay. If ffmpeg is not available or fails, fallback to copy.
   try{
-    // Check ffmpeg availability
-    let ffmpegPath = null;
-    try{
-      ffmpegPath = child_process.execSync('which ffmpeg').toString().trim();
-    }catch(e){
-      try{ ffmpegPath = child_process.execSync('where ffmpeg').toString().split(/[\r\n]/)[0].trim(); }catch(e2){ ffmpegPath = null; }
+    // Check ffmpeg availability (allow override via env FFMPEG_PATH)
+    let ffmpegPath = process.env.FFMPEG_PATH || null;
+    if (!ffmpegPath){
+      try{ ffmpegPath = child_process.execSync('which ffmpeg').toString().trim(); }catch(e){
+        try{ ffmpegPath = child_process.execSync('where ffmpeg').toString().split(/[\r\n]/)[0].trim(); }catch(e2){ ffmpegPath = null; }
+      }
     }
 
     if (!ffmpegPath){
@@ -54,10 +54,11 @@ async function applyVideoWatermark(inputPath, outputPath){
     }
 
     // Build a simple drawtext watermark. Place watermark at bottom-right.
-    const watermarkText = 'LearnVibe';
+    watermarkText = watermarkText || process.env.WATERMARK_TEXT || 'LearnVibe';
+    const fontFile = process.env.WATERMARK_FONT || '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
     const args = [
       '-y', '-i', inputPath,
-      '-vf', `drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${watermarkText}':fontcolor=white@0.6:fontsize=24:x=w-tw-10:y=h-th-10`,
+      '-vf', `drawtext=fontfile=${fontFile}:text='${watermarkText.replace(/'/g,"\\'")}':fontcolor=white@0.6:fontsize=24:x=w-tw-10:y=h-th-10`,
       '-codec:a', 'copy', outputPath
     ];
 
